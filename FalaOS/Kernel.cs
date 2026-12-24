@@ -2,6 +2,7 @@ using Cosmos.Kernel.System.Graphics;
 using FalaOS.Assets;
 using FalaOS.FileSystem;
 using FalaOS.Graphics;
+using FalaOS.Graphics.Interface;
 using TrueDotBin.CosmosUtils.Logging;
 using Sys = Cosmos.Kernel.System;
 
@@ -32,6 +33,7 @@ namespace FalaOS
 
         protected override void Run()
         {
+            XmbShell.Render();
             CanvasManager.Display();
         }
     }

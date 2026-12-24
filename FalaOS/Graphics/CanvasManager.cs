@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
+using TrueDotBin.CosmosUtils.Graphics;
 
 namespace FalaOS.Graphics
 {
@@ -42,6 +43,11 @@ namespace FalaOS.Graphics
         /// </summary>
         public static float Scale => Math.Min(ScaleX, ScaleY);
 
+        /// <summary>
+        /// The logical bounds all UI code is written against (PSP native).
+        /// </summary>
+        public static Rectangle DesignBounds { get; } = new(0, 0, DesignWidth, DesignHeight);
+
         private static int _canvasWidth => Canvas!.Mode.Width;
         private static int _canvasHeight => Canvas!.Mode.Height;
 
@@ -72,28 +78,52 @@ namespace FalaOS.Graphics
             => (int)(scale * Scale);
 
         /// <summary>
+        /// Clears the entire framebuffer to the provided color (defaults to black).
+        /// </summary>
+        public static void Clear(Color? color = null)
+            => Canvas!.Clear(color ?? Color.Black);
+
+        /// <summary>
         /// Draws a rectangle (design-space coordinates).
         /// </summary>
         public static void Rect(Color color, int x, int y, int width, int height)
-            => Canvas?.DrawRectangle(color, X(x), Y(y), S(width), S(height));
+            => Canvas!.DrawRectangle(color, X(x), Y(y), S(width), S(height));
 
         /// <summary>
         /// Draws a rectangle with a solid color fill (design-space coordinates).
         /// </summary>
         public static void FillRect(Color color, int x, int y, int width, int height)
-            => Canvas?.DrawFilledRectangle(color, X(x), Y(y), S(width), S(height));
-
-        /// <summary>
-        /// Draws a string with the provided font (design-space coordinates).
-        /// </summary>
-        public static void Text(string text, Color color, int x, int y, Font font)
-            => Canvas?.DrawString(text, font, color, X(x), Y(y));
+            => Canvas!.DrawFilledRectangle(color, X(x), Y(y), S(width), S(height));
 
         /// <summary>
         /// Draws a string with the provided TrueType font (design-space coordinates).
         /// </summary>
         public static void Text(string text, Color color, int x, int y, TrueTypeFont font, int size = 16)
-            => Canvas?.DrawString(text, font, size, color, X(x), Y(y));
+            => Canvas!.DrawString(text, font, S(size), color, X(x), Y(y));
+
+        /// <summary>
+        /// Draws a string with the provided TrueType font, and aligns it to the provided horizontal and vertical alignment (design-space coordinates).
+        /// </summary>
+        public static void TextAligned(string text, Color color, int boundsX, int boundsY, int boundsWidth, int boundsHeight,
+            HorizontalAlignment horizontal, VerticalAlignment vertical, TrueTypeFont font, int size = 16)
+        {
+            var rect = new Rectangle(boundsX, boundsY, boundsWidth, boundsHeight);
+            TextAligned(text, color, rect, horizontal, vertical, font, size);
+        }
+
+        /// <summary>
+        /// Draws a string with the provided TrueType font, and aligns it to the provided horizontal and vertical alignment (design-space coordinates).
+        /// </summary>
+        public static void TextAligned(string text, Color color, Rectangle bounds, HorizontalAlignment horizontal,
+            VerticalAlignment vertical, TrueTypeFont font, int size = 16)
+        {
+            bounds.X = X(bounds.X);
+            bounds.Y = Y(bounds.Y);
+            bounds.Width = S(bounds.Width);
+            bounds.Height = S(bounds.Height);
+
+            Canvas!.DrawStringAligned(text, font, S(size), color, bounds, horizontal, vertical);
+        }
 
         /// <summary>
         /// Draws a line between two design-space points.
@@ -105,6 +135,6 @@ namespace FalaOS.Graphics
         /// Displays the backbuffer onto the framebuffer.
         /// </summary>
         public static void Display()
-            => Canvas?.Display();
+            => Canvas!.Display();
     }
 }
