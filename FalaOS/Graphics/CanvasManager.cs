@@ -132,6 +132,18 @@ namespace FalaOS.Graphics
             => Canvas!.DrawLine(color, X(x1), Y(y1), X(x2), Y(y2));
 
         /// <summary>
+        /// Draws an image (design-space coordinates).
+        /// </summary>
+        public static void Image(Image image, int x, int y, byte opacity = 255)
+            => Canvas!.DrawImage(image, X(x), Y(y), opacity);
+
+        /// <summary>
+        /// Draws an image (design-space coordinates).
+        /// </summary>
+        public static void Image(Image image, int x, int y, int width, int height, byte opacity = 255)
+            => Canvas!.DrawImage(image, X(x), Y(y), S(width), S(height), opacity);
+
+        /// <summary>
         /// Displays the backbuffer onto the framebuffer.
         /// </summary>
         public static void Display()

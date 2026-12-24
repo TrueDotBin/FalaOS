@@ -2,7 +2,7 @@ using Cosmos.Kernel.System.Graphics;
 using FalaOS.Assets;
 using FalaOS.FileSystem;
 using FalaOS.Graphics;
-using FalaOS.Graphics.Interface;
+using FalaOS.Graphics.Interface.Xmb;
 using TrueDotBin.CosmosUtils.Logging;
 using Sys = Cosmos.Kernel.System;
 

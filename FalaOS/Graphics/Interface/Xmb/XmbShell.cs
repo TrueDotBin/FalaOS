@@ -1,0 +1,114 @@
+﻿using Cosmos.Kernel.System.Input;
+using FalaOS.Assets;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Text;
+using TrueDotBin.CosmosUtils.Graphics;
+
+namespace FalaOS.Graphics.Interface.Xmb
+{
+    /// <summary>
+    /// The graphical shell that FalaOS boots into.
+    /// </summary>
+    public static class XmbShell
+    {
+        private static readonly List<XmbCategory> _categories =
+        [
+            new("Settings"),
+            new("Photo"),
+            new("Music"),
+            new("Video"),
+            new("Game")
+        ];
+
+        private static int _categoryIndex = 0;
+
+        private static void DrawCategoryRow()
+        {
+            const int IconSize = 28;
+            const int Gap = 18;
+            const int Margin = 30;
+            const int FontSize = 8;
+            const int LabelMargin = 5;
+
+            var totalWidth = _categories.Count * IconSize + (_categories.Count - 1) * Gap;
+
+            for (int i = 0; i < _categories.Count; i++)
+            {
+                var offset = i - _categoryIndex;
+                var cx = Margin + offset * (IconSize + Gap);
+                var x = cx - (IconSize / 2);
+
+                var selected = i == _categoryIndex;
+                var category = _categories[i];
+
+                if (x + IconSize < 0 || x > CanvasManager.DesignWidth)
+                    continue;
+
+                var size = selected ? IconSize + 10 : IconSize;
+
+                if (category.Icon is null)
+                    CanvasManager.FillRect(selected ? Theme.IconSelected : Color.Black, x, Margin, size, size);
+                else
+                    CanvasManager.Image(category.Icon, x, Margin, size, size);
+
+                var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
+                var textRect = new Rectangle(x, Margin, size, size + LabelMargin + font.GetLineHeight(FontSize));
+
+                CanvasManager.TextAligned(category.Label, Theme.TextSelected, textRect, HorizontalAlignment.Center,
+                    VerticalAlignment.Bottom, font, FontSize);
+            }
+        }
+
+        /// <summary>
+        /// Updates the graphical shell's components.
+        /// </summary>
+        public static void Update()
+        {
+            WaveRenderer.Update();
+
+            if (!KeyboardManager.TryReadKey(out var key)) return;
+
+            switch (key.Key)
+            {
+                case Key.LeftArrow:
+                    if (_categoryIndex > 0)
+                        _categoryIndex--;
+
+                    break;
+
+                case Key.RightArrow:
+                    if (_categoryIndex < _categories.Count - 1)
+                        _categoryIndex++;
+
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Renders the graphical shell onto the currently active graphical canvas.
+        /// </summary>
+        public static void Render()
+        {
+            var now = DateTime.Now;
+            var nowFormatted = now.ToString("dd/MM HH:mm");
+
+            CanvasManager.Clear(Theme.Background);
+
+            WaveRenderer.Render();
+
+            CanvasManager.TextAligned
+            (
+                nowFormatted,
+                Color.White,
+                CanvasManager.DesignBounds,
+                HorizontalAlignment.Right,
+                VerticalAlignment.Top,
+                AssetLoader.Fonts.InterRegular
+            );
+
+            DrawCategoryRow();
+        }
+    }
+}
