@@ -1,4 +1,5 @@
 using Cosmos.Kernel.System.Graphics;
+using FalaOS.Assets;
 using FalaOS.FileSystem;
 using FalaOS.Graphics;
 using TrueDotBin.CosmosUtils.Logging;
@@ -16,6 +17,12 @@ namespace FalaOS
             if (!FileSystemSetup.Initialize())
             {
                 Logger.Global.Log(LogLevel.Error, "File system initialization failed");
+                return;
+            }
+
+            if (!AssetLoader.Load())
+            {
+                Logger.Global.Log(LogLevel.Error, "Asset initialization failed");
                 return;
             }
 
