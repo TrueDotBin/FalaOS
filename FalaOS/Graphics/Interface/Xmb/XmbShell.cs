@@ -15,14 +15,35 @@ namespace FalaOS.Graphics.Interface.Xmb
     {
         private static readonly List<XmbCategory> _categories =
         [
-            new("Settings"),
-            new("Photo"),
-            new("Music"),
-            new("Video"),
-            new("Game")
+            new XmbCategory("Settings", null,
+            [
+                new XmbItem("System Settings"),
+                new XmbItem("Theme Settings"),
+                new XmbItem("Date & Time")
+            ]),
+            new XmbCategory("Photo", null,
+            [
+                new XmbItem("Camera"),
+                new XmbItem("Memory Stick")
+            ]),
+            new XmbCategory("Music", null,
+            [
+                new XmbItem("All Tracks"),
+                new XmbItem("Playlists")
+            ]),
+            new XmbCategory("Video", null,
+            [
+                new XmbItem("All Videos")
+            ]),
+            new XmbCategory("Game", null,
+            [
+                new XmbItem("Memory Stick"),
+                new XmbItem("UMD")
+            ])
         ];
 
         private static int _categoryIndex = 0;
+        private static int _itemIndex = 0;
 
         private static void DrawCategoryRow()
         {
@@ -61,6 +82,37 @@ namespace FalaOS.Graphics.Interface.Xmb
             }
         }
 
+        private static void DrawOptionColumn()
+        {
+            const int X = 25;
+            const int StartY = 90;
+            const int StepY = 24;
+            const int IconSize = 16;
+            const int LabelMargin = 10;
+            const int FontSize = 12;
+
+            var items = _categories[_categoryIndex].Items;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                var item = items[i];
+
+                var y = StartY + i * StepY;
+                var selected = _itemIndex == i;
+
+                if (item.Icon is null)
+                    CanvasManager.FillRect(selected ? Theme.IconSelected : Color.Black, X, y, IconSize, IconSize);
+                else
+                    CanvasManager.Image(item.Icon, X, y, IconSize, IconSize);
+
+                var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
+                var textRect = new Rectangle(X + IconSize + LabelMargin, y, IconSize, IconSize);
+
+                CanvasManager.TextAligned(item.Label, selected ? Theme.TextSelected : Theme.TextDim, textRect, HorizontalAlignment.Left,
+                    VerticalAlignment.Center, font, FontSize);
+            }
+        }
+
         /// <summary>
         /// Updates the graphical shell's components.
         /// </summary>
@@ -74,13 +126,31 @@ namespace FalaOS.Graphics.Interface.Xmb
             {
                 case Key.LeftArrow:
                     if (_categoryIndex > 0)
+                    {
                         _categoryIndex--;
+                        _itemIndex = 0;
+                    }
 
                     break;
 
                 case Key.RightArrow:
                     if (_categoryIndex < _categories.Count - 1)
+                    {
                         _categoryIndex++;
+                        _itemIndex = 0;
+                    }
+
+                    break;
+
+                case Key.UpArrow:
+                    if (_itemIndex > 0)
+                        _itemIndex--;
+
+                    break;
+
+                case Key.DownArrow:
+                    if (_itemIndex < _categories[_categoryIndex].Items.Count - 1)
+                        _itemIndex++;
 
                     break;
             }
@@ -109,6 +179,7 @@ namespace FalaOS.Graphics.Interface.Xmb
             );
 
             DrawCategoryRow();
+            DrawOptionColumn();
         }
     }
 }

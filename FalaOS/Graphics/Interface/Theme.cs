@@ -41,10 +41,5 @@ namespace FalaOS.Graphics.Interface
         /// The fill of the currently selected category icon.
         /// </summary>
         public static readonly Color IconSelected = Color.White;
-
-        /// <summary>
-        /// The backing bar behind the option row.
-        /// </summary>
-        public static readonly Color SelectionBar = Color.FromArgb(13, 35, 69);
     }
 }
