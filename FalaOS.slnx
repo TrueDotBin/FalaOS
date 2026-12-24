@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/CosmosUtils/">
+    <Project Path="CosmosUtils/TrueDotBin.CosmosUtils/TrueDotBin.CosmosUtils.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>

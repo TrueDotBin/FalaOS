@@ -17,7 +17,9 @@
   <ItemGroup>
     <PackageReference Include="Cosmos.Kernel" Version="3.0.105" />
     <PackageReference Include="Cosmos.Kernel.System" Version="3.0.105" />
-    <PackageReference Include="TrueDotBin.CosmosUtils" Version="2.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CosmosUtils\TrueDotBin.CosmosUtils\TrueDotBin.CosmosUtils.csproj" />
   </ItemGroup>
 
 </Project>
