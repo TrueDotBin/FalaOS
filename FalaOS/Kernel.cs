@@ -1,5 +1,6 @@
+using Cosmos.Kernel.System.Graphics;
 using FalaOS.FileSystem;
-using System;
+using FalaOS.Graphics;
 using TrueDotBin.CosmosUtils.Logging;
 using Sys = Cosmos.Kernel.System;
 
@@ -18,12 +19,13 @@ namespace FalaOS
                 return;
             }
 
-            Console.WriteLine("FalaOS booted successfully");
+            var canvas = Canvas.GetFullScreen();
+            CanvasManager.Initialize(canvas);
         }
 
         protected override void Run()
         {
-            
+            CanvasManager.Display();
         }
     }
 }

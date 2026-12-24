@@ -1,0 +1,110 @@
+﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Graphics.Fonts;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Text;
+
+namespace FalaOS.Graphics
+{
+    /// <summary>
+    /// Owns the current active graphics canvas and provides methods for drawing content at design-space coordinates.
+    /// </summary>
+    public static class CanvasManager
+    {
+        /// <summary>
+        /// The currently active canvas.
+        /// </summary>
+        public static Canvas? Canvas { get; private set; }
+
+        /// <summary>
+        /// The logical width all UI code is written against (PSP native).
+        /// </summary>
+        public const int DesignWidth = 480;
+
+        /// <summary>
+        /// The logical height all UI code is written against (PSP native).
+        /// </summary>
+        public const int DesignHeight = 272;
+
+        /// <summary>
+        /// The horizontal scale factor from design space to framebuffer pixels.
+        /// </summary>
+        public static float ScaleX => _canvasWidth / (float)DesignWidth;
+
+        /// <summary>
+        /// The vertical scale factor from design space to framebuffer pixels.
+        /// </summary>
+        public static float ScaleY => _canvasHeight / (float)DesignHeight;
+
+        /// <summary>
+        /// The uniform scale factor.
+        /// </summary>
+        public static float Scale => Math.Min(ScaleX, ScaleY);
+
+        private static int _canvasWidth => Canvas!.Mode.Width;
+        private static int _canvasHeight => Canvas!.Mode.Height;
+
+        /// <summary>
+        /// Sets the canvas used for all subsequent drawing.
+        /// </summary>
+        public static void Initialize(Canvas canvas)
+        {
+            Canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
+        }
+
+        /// <summary>
+        /// Maps a design-space X position to a screen-space X position.
+        /// </summary>
+        public static int X(int designX)
+            => (int)(designX * ScaleX);
+
+        /// <summary>
+        /// Maps a design-space Y position to a screen-space Y position.
+        /// </summary>
+        public static int Y(int designY)
+            => (int)(designY * ScaleY);
+
+        /// <summary>
+        /// Maps a design-space scale to a screen-space scale.
+        /// </summary>
+        public static int S(int scale)
+            => (int)(scale * Scale);
+
+        /// <summary>
+        /// Draws a rectangle (design-space coordinates).
+        /// </summary>
+        public static void Rect(Color color, int x, int y, int width, int height)
+            => Canvas?.DrawRectangle(color, X(x), Y(y), S(width), S(height));
+
+        /// <summary>
+        /// Draws a rectangle with a solid color fill (design-space coordinates).
+        /// </summary>
+        public static void FillRect(Color color, int x, int y, int width, int height)
+            => Canvas?.DrawFilledRectangle(color, X(x), Y(y), S(width), S(height));
+
+        /// <summary>
+        /// Draws a string with the provided font (design-space coordinates).
+        /// </summary>
+        public static void Text(string text, Color color, int x, int y, Font font)
+            => Canvas?.DrawString(text, font, color, X(x), Y(y));
+
+        /// <summary>
+        /// Draws a string with the provided TrueType font (design-space coordinates).
+        /// </summary>
+        public static void Text(string text, Color color, int x, int y, TrueTypeFont font, int size = 16)
+            => Canvas?.DrawString(text, font, size, color, X(x), Y(y));
+
+        /// <summary>
+        /// Draws a line between two design-space points.
+        /// </summary>
+        public static void Line(int x1, int y1, int x2, int y2, Color color)
+            => Canvas!.DrawLine(color, X(x1), Y(y1), X(x2), Y(y2));
+
+        /// <summary>
+        /// Displays the backbuffer onto the framebuffer.
+        /// </summary>
+        public static void Display()
+            => Canvas?.Display();
+    }
+}
