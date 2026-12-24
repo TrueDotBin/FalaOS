@@ -33,6 +33,7 @@ namespace FalaOS
 
         protected override void Run()
         {
+            XmbShell.Update();
             XmbShell.Render();
             CanvasManager.Display();
         }

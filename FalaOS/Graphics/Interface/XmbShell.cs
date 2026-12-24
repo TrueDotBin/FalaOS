@@ -13,12 +13,24 @@ namespace FalaOS.Graphics.Interface
     public static class XmbShell
     {
         /// <summary>
+        /// Updates the graphical shell's components.
+        /// </summary>
+        public static void Update()
+        {
+            WaveRenderer.Update();
+        }
+
+        /// <summary>
         /// Renders the graphical shell onto the currently active graphical canvas.
         /// </summary>
         public static void Render()
         {
             var now = DateTime.Now;
             var nowFormatted = now.ToString("dd/MM HH:mm");
+
+            CanvasManager.Clear(Theme.Background);
+
+            WaveRenderer.Render();
 
             CanvasManager.TextAligned
             (
