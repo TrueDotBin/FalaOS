@@ -56,7 +56,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                 var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
                 var textRect = new Rectangle(x, Margin, size, size + LabelMargin + font.GetLineHeight(FontSize));
 
-                CanvasManager.TextAligned(category.Label, Theme.TextSelected, textRect, HorizontalAlignment.Center,
+                CanvasManager.TextAligned(category.Label, selected ? Theme.TextSelected : Theme.TextDim, textRect, HorizontalAlignment.Center,
                     VerticalAlignment.Bottom, font, FontSize);
             }
         }

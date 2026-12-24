@@ -33,6 +33,11 @@ namespace FalaOS.Graphics.Interface
         public static readonly Color TextSelected = Color.White;
 
         /// <summary>
+        /// The fill of non-selected options or categories.
+        /// </summary>
+        public static readonly Color TextDim = Color.FromArgb(170, 190, 215);
+
+        /// <summary>
         /// The fill of the currently selected category icon.
         /// </summary>
         public static readonly Color IconSelected = Color.White;
