@@ -9,7 +9,7 @@ namespace FalaOS.Graphics.Interface.Xmb
     /// <summary>
     /// A single option inside an <see cref="XmbCategory"/>'s vertical column.
     /// </summary>
-    public sealed class XmbItem(string label, Image? icon = null)
+    public sealed class XmbItem(string label, Image? icon = null, Action? selected = null)
     {
         /// <summary>
         /// The text shown next to the icon.
@@ -24,6 +24,6 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// <summary>
         /// Fired when this item is selected.
         /// </summary>
-        public event Action? Selected;
+        public Action? Selected { get; set; } = selected;
     }
 }
