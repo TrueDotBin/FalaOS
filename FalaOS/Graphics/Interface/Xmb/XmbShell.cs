@@ -20,9 +20,8 @@ namespace FalaOS.Graphics.Interface.Xmb
         [
             new XmbCategory("Settings", AssetLoader.Icons.Categories.Settings,
             [
-                new XmbItem("System Settings", null, () => SwitchTo(new TestScreen())),
-                new XmbItem("Theme Settings"),
-                new XmbItem("Date & Time", null, () => _useAm = !_useAm)
+                new XmbItem("Switch to Test Screen", null, () => SwitchTo(new TestScreen())),
+                new XmbItem("Toggle 12-Hour Time", null, () => _useAm = !_useAm)
             ])
         ];
 
