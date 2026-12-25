@@ -50,12 +50,15 @@ namespace FalaOS.Graphics.Interface
         /// </summary>
         private static void DrawBand(Color color, float baseY, float amp, float freq, float phase)
         {
-            for (int x = 0; x < CanvasManager.DesignWidth; x++)
+            var canvas = CanvasManager.Canvas;
+
+            for (int x = 0; x < canvas!.Width; x++)
             {
-                var y = baseY + amp * MathF.Sin(freq * x + phase);
-                var iy = (int)y;
+                var designX = CanvasManager.DesignX(x);
+                var y = baseY + amp * MathF.Sin(freq * designX + phase);
+                var py = CanvasManager.Y((int)y);
                 
-                CanvasManager.FillRect(color, x, iy, 2, CanvasManager.DesignHeight);
+                canvas!.DrawLine(color, x, py, x, canvas!.Height);
             }
         }
     }

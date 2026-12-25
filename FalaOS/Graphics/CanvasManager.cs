@@ -78,6 +78,24 @@ namespace FalaOS.Graphics
             => (int)(scale * Scale);
 
         /// <summary>
+        /// Maps a screen-space X position to a design-space X position.
+        /// </summary>
+        public static int DesignX(int x)
+            => (int)(x / ScaleX);
+
+        /// <summary>
+        /// Maps a screen-space Y position to a design-space Y position.
+        /// </summary>
+        public static int DesignY(int y)
+            => (int)(y / ScaleY);
+
+        /// <summary>
+        /// Maps a screen-space scale to a design-space scale.
+        /// </summary>
+        public static int DesignScale(int scale)
+            => (int)(scale / Scale);
+
+        /// <summary>
         /// Clears the entire framebuffer to the provided color (defaults to black).
         /// </summary>
         public static void Clear(Color? color = null)
