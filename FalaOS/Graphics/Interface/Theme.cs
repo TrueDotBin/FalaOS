@@ -23,11 +23,6 @@ namespace FalaOS.Graphics.Interface
         public static readonly Color Wave = Color.FromArgb(75, 131, 195);
 
         /// <summary>
-        /// The highlight of the wave gradient.
-        /// </summary>
-        public static readonly Color WaveAccent = Color.FromArgb(110, 165, 220);
-
-        /// <summary>
         /// The fill of the currently selected option or category.
         /// </summary>
         public static readonly Color TextSelected = Color.White;

@@ -9,23 +9,20 @@ namespace FalaOS.Graphics.Interface
     /// </summary>
     public static class WaveRenderer
     {
-        private const float BackFreq = 0.012f;
-        private const float MidFreq = 0.018f;
-        private const float FrontFreq = 0.025f;
+        private const float BackFreq = 0.0235f;
+        private const float FrontFreq = 0.0275f;
 
-        private const float BackAmp = 10f;
-        private const float MidAmp = 16f;
-        private const float FrontAmp = 22f;
+        private const float BackAmp = 5.5f;
+        private const float FrontAmp = 4f;
 
         private const float BackBaseY = 120f;
-        private const float MidBaseY = 135f;
-        private const float FrontBaseY = 175f;
+        private const float FrontBaseY = 130f;
 
         private const float BackSpeed = 5f;
-        private const float MidSpeed = 15f;
-        private const float FrontSpeed = 30f;
+        private const float FrontSpeed = 7.5f;
 
-        private const float TimeScale = 0.025f;
+        private const float TimeScale = 0.05f;
+
 
         private static readonly Stopwatch _clock = Stopwatch.StartNew();
         private static float _time;
@@ -44,8 +41,7 @@ namespace FalaOS.Graphics.Interface
         public static void Render()
         {
             DrawBand(Theme.WaveBack, BackBaseY, BackAmp, BackFreq, _time * BackSpeed);
-            DrawBand(Theme.Wave, MidBaseY, MidAmp, MidFreq, _time * MidSpeed);
-            DrawBand(Theme.WaveAccent, FrontBaseY, FrontAmp, FrontFreq, _time * FrontSpeed);
+            DrawBand(Theme.Wave, FrontBaseY, FrontAmp, FrontFreq, _time * FrontSpeed);
         }
 
         /// <summary>
@@ -57,7 +53,9 @@ namespace FalaOS.Graphics.Interface
             for (int x = 0; x < CanvasManager.DesignWidth; x++)
             {
                 var y = baseY + amp * MathF.Sin(freq * x + phase);
-                CanvasManager.FillRect(color, x, (int)y, 2, CanvasManager.DesignHeight);
+                var iy = (int)y;
+                
+                CanvasManager.FillRect(color, x, iy, 2, CanvasManager.DesignHeight);
             }
         }
     }

@@ -84,6 +84,12 @@ namespace FalaOS.Graphics
             => Canvas!.Clear(color ?? Color.Black);
 
         /// <summary>
+        /// Draws a point (design-space coordinates).
+        /// </summary>
+        public static void Point(Color color, int x, int y)
+            => Canvas!.DrawPoint(color, X(x), Y(y));
+
+        /// <summary>
         /// Draws a rectangle (design-space coordinates).
         /// </summary>
         public static void Rect(Color color, int x, int y, int width, int height)
@@ -128,7 +134,7 @@ namespace FalaOS.Graphics
         /// <summary>
         /// Draws a line between two design-space points.
         /// </summary>
-        public static void Line(int x1, int y1, int x2, int y2, Color color)
+        public static void Line(Color color, int x1, int y1, int x2, int y2)
             => Canvas!.DrawLine(color, X(x1), Y(y1), X(x2), Y(y2));
 
         /// <summary>
