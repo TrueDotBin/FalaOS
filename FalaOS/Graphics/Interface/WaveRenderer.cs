@@ -19,9 +19,9 @@ namespace FalaOS.Graphics.Interface
 
         private const float BackBaseY = 120f;
         private const float MidBaseY = 135f;
-        private const float FrontBaseY = 155f;
+        private const float FrontBaseY = 175f;
 
-        private const float BackSpeed = 8f;
+        private const float BackSpeed = 5f;
         private const float MidSpeed = 15f;
         private const float FrontSpeed = 30f;
 
