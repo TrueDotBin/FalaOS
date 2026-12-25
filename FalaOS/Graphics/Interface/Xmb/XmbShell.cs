@@ -13,13 +13,15 @@ namespace FalaOS.Graphics.Interface.Xmb
     /// </summary>
     public static class XmbShell
     {
+        private static bool _useAm = false;
+
         private static readonly List<XmbCategory> _categories =
         [
             new XmbCategory("Settings", AssetLoader.Icons.Categories.Settings,
             [
                 new XmbItem("System Settings"),
                 new XmbItem("Theme Settings"),
-                new XmbItem("Date & Time")
+                new XmbItem("Date & Time", null, () => _useAm = !_useAm)
             ])
         ];
 
@@ -154,7 +156,7 @@ namespace FalaOS.Graphics.Interface.Xmb
         public static void Render()
         {
             var now = DateTime.Now;
-            var nowFormatted = now.ToString("dd/MM HH:mm");
+            var nowFormatted = now.ToString(_useAm ? "dd/MM hh:mm tt" : "dd/MM HH:mm");
 
             CanvasManager.Clear(Theme.Background);
 
