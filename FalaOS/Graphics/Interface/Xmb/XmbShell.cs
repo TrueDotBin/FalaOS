@@ -20,25 +20,6 @@ namespace FalaOS.Graphics.Interface.Xmb
                 new XmbItem("System Settings"),
                 new XmbItem("Theme Settings"),
                 new XmbItem("Date & Time")
-            ]),
-            new XmbCategory("Photo", null,
-            [
-                new XmbItem("Camera"),
-                new XmbItem("Memory Stick")
-            ]),
-            new XmbCategory("Music", null,
-            [
-                new XmbItem("All Tracks"),
-                new XmbItem("Playlists")
-            ]),
-            new XmbCategory("Video", null,
-            [
-                new XmbItem("All Videos")
-            ]),
-            new XmbCategory("Game", null,
-            [
-                new XmbItem("Memory Stick"),
-                new XmbItem("UMD")
             ])
         ];
 
