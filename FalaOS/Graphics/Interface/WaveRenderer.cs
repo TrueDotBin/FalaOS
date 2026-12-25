@@ -56,9 +56,9 @@ namespace FalaOS.Graphics.Interface
             {
                 var designX = CanvasManager.DesignX(x);
                 var y = baseY + amp * MathF.Sin(freq * designX + phase);
-                var py = CanvasManager.Y((int)y);
+                var iy = CanvasManager.Y((int)y);
                 
-                canvas!.DrawLine(color, x, py, x, canvas!.Height);
+                canvas!.DrawFilledRectangle(color, x, iy, 1, canvas!.Height);
             }
         }
     }
