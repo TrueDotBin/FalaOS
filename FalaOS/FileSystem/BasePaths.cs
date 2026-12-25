@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace FalaOS.FileSystem
+{
+    /// <summary>
+    /// Paths used by FalaOS when loading certain data.
+    /// </summary>
+    public static class BasePaths
+    {
+        /// <summary>
+        /// The directory where FalaOS stores its assets.
+        /// </summary>
+        public static readonly string AssetsPath =
+            Path.Combine(Mounts.Root, "assets");
+
+        /// <summary>
+        /// The directory where FalaOS stores its icons.
+        /// </summary>
+        public static readonly string IconsPath =
+            Path.Combine(AssetsPath, "icons");
+
+        /// <summary>
+        /// The directory where FalaOS stores its category icons.
+        /// </summary>
+        public static readonly string CategoryIconsPath =
+            Path.Combine(IconsPath, "categories");
+
+        /// <summary>
+        /// The directory where FalaOS stores its system fonts.
+        /// </summary>
+        public static readonly string FontsPath =
+            Path.Combine(AssetsPath, "fonts");
+
+        static BasePaths()
+        {
+            Directory.CreateDirectory(AssetsPath);
+            Directory.CreateDirectory(IconsPath);
+            Directory.CreateDirectory(CategoryIconsPath);
+            Directory.CreateDirectory(FontsPath);
+        }
+    }
+}

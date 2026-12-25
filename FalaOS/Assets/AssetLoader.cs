@@ -1,7 +1,9 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Graphics.Fonts;
+using FalaOS.FileSystem;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 using TrueDotBin.CosmosUtils.Logging;
 using TrueDotBin.CosmosUtils.Resources;
@@ -46,6 +48,31 @@ namespace FalaOS.Assets
             }
         }
 
+        private static bool TryLoadResource(string basePath, string path, string embeddedPath, Assembly assembly, out byte[] bytes)
+        {
+            var fullPath = Path.Combine(basePath, path);
+
+            if (!File.Exists(path))
+            {
+                var loadResult = EmbeddedResourceLoader.TryLoadResource(embeddedPath, assembly, out bytes);
+
+                // save to a file so we load it from disk (and so users can drop their own icons in)
+                File.WriteAllBytes(fullPath, bytes);
+                return loadResult;
+            }
+
+            try
+            {
+                bytes = File.ReadAllBytes(fullPath);
+                return true;
+            }
+            catch
+            {
+                bytes = [];
+                return false;
+            }
+        }
+
         /// <summary>
         /// Loads all of the assets.
         /// </summary>
@@ -53,19 +80,22 @@ namespace FalaOS.Assets
         {
             var asm = typeof(AssetLoader).Assembly;
 
-            if (!EmbeddedResourceLoader.TryLoadResource("FalaOS.Resources.Fonts.InterRegular.ttf", asm, out var interRegBytes))
+            if (!TryLoadResource(BasePaths.FontsPath, "inter-regular.ttf", "FalaOS.Resources.Fonts.InterRegular.ttf",
+                asm, out var interRegBytes))
             {
                 Logger.Global.Log(LogLevel.Error, $"Failed to load Inter Regular font");
                 return false;
             }
 
-            if (!EmbeddedResourceLoader.TryLoadResource("FalaOS.Resources.Fonts.InterBold.ttf", asm, out var interBoldBytes))
+            if (!TryLoadResource(BasePaths.FontsPath, "inter-bold.ttf", "FalaOS.Resources.Fonts.InterBold.ttf",
+                asm, out var interBoldBytes))
             {
                 Logger.Global.Log(LogLevel.Error, $"Failed to load Inter Bold font");
                 return false;
             }
 
-            if (!EmbeddedResourceLoader.TryLoadResource("FalaOS.Resources.Icons.Categories.Settings.png", asm, out var settingsBytes))
+            if (!TryLoadResource(BasePaths.CategoryIconsPath, "settings.png", "FalaOS.Resources.Icons.Categories.Settings.png",
+                asm, out var settingsBytes))
             {
                 Logger.Global.Log(LogLevel.Error, $"Failed to load settings icon");
                 return false;
