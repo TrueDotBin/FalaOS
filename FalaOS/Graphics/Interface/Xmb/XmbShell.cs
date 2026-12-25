@@ -134,6 +134,10 @@ namespace FalaOS.Graphics.Interface.Xmb
                         _itemIndex++;
 
                     break;
+
+                case Key.Enter or Key.Spacebar:
+                    _categories[_categoryIndex].Items[_itemIndex].Activated?.Invoke();
+                    break;
             }
         }
 
