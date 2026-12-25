@@ -1,0 +1,148 @@
+﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Graphics.Fonts;
+using Cosmos.Kernel.System.Input;
+using FalaOS.Assets;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Text;
+using TrueDotBin.CosmosUtils.Graphics;
+using static FalaOS.Assets.AssetLoader.Icons;
+
+namespace FalaOS.Graphics.Interface.Xmb.Screens
+{
+    /// <summary>
+    /// A generic XMB submenu screen.
+    /// </summary>
+    public sealed class XmbSubmenuScreen(Image? icon, List<XmbSubmenuScreen.Option> options) : IXmbScreen
+    {
+        /// <summary>
+        /// A single option row in a submenu.
+        /// </summary>
+        public sealed class Option(string label, string? value = null, Action? activated = null,
+            Func<bool, string?>? onAdjust = null)
+        {
+            /// <summary>
+            /// The row label (left side).
+            /// </summary>
+            public string Label { get; } = label;
+
+            /// <summary>
+            /// The current value string (right side), or null if unused.
+            /// </summary>
+            public string? Value { get; set; } = value;
+
+            /// <summary>
+            /// Called when the user confirms the row.
+            /// </summary>
+            public Action? Activated { get; } = activated;
+
+            /// <summary>
+            /// Optional left/right value cycling (returns new value string).
+            /// </summary>
+            public Func<bool, string?>? OnAdjust { get; } = onAdjust;
+        }
+
+        /// <summary>
+        /// The screen's icon.
+        /// </summary>
+        public Image? Icon { get; } = icon;
+
+        private readonly List<Option> _options = options;
+        private int _index;
+
+        private void DrawIcon()
+        {
+            const int X = 17;
+            const int Y = 98;
+            const int IconSize = 20;
+
+            if (Icon is null)
+                CanvasManager.FillRect(Theme.IconSelected, X, Y, IconSize, IconSize);
+            else
+                CanvasManager.Image(Icon, X, Y, IconSize, IconSize);
+        }
+
+        /// <inheritdoc/>
+        public void Open() { _index = 0; }
+
+        /// <inheritdoc/>
+        public void Update()
+        {
+            WaveRenderer.Update();
+
+            if (!KeyboardManager.TryReadKey(out var key))
+                return;
+
+            switch (key.Key)
+            {
+                case Key.UpArrow:
+                    if (_index > 0)
+                        _index--;
+
+                    break;
+
+                case Key.DownArrow:
+                    if (_index < _options.Count - 1)
+                        _index++;
+
+                    break;
+
+                case Key.LeftArrow:
+                    {
+                        var option = _options[_index];
+                        option.Value = option.OnAdjust?.Invoke(false);
+
+                        break;
+                    }
+
+                case Key.RightArrow:
+                    {
+                        var option = _options[_index];
+                        option.Value = option.OnAdjust?.Invoke(true);
+
+                        break;
+                    }
+
+                case Key.Escape:
+                    XmbShell.Exit();
+                    break;
+            }
+        }
+
+        private void DrawOptions()
+        {
+            const int Gap = 18;
+            const int FontSize = 16;
+            const int StartY = 103;
+            const int X = 175;
+            const int OptionWidth = 215;
+
+            for (int i = 0; i < _options.Count; i++)
+            {
+                var selected = i == _index;
+                var option = _options[i];
+                var y = StartY + i * Gap;
+
+                var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
+                CanvasManager.Text(option.Label, selected ? Theme.TextSelected : Theme.TextDim, X, y, font, FontSize);
+
+                if (option.Value is not null)
+                {
+                    var rect = new Rectangle(X, y, OptionWidth, font.GetLineHeight(FontSize));
+                    CanvasManager.TextAligned(option.Value, selected ? Theme.TextSelected : Theme.TextDim, rect,
+                        HorizontalAlignment.Right, VerticalAlignment.Center, AssetLoader.Fonts.InterBold, FontSize);
+                }
+            }
+        }
+
+        /// <inheritdoc/>
+        public void Render() 
+        {
+            WaveRenderer.Render();
+
+            DrawIcon();
+            DrawOptions();
+        }
+    }
+}

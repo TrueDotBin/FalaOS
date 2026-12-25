@@ -21,7 +21,22 @@ namespace FalaOS.Graphics.Interface.Xmb
             new XmbCategory("Settings", AssetLoader.Icons.Categories.Settings,
             [
                 new XmbItem("Switch to Test Screen", null, () => SwitchTo(new TestScreen())),
-                new XmbItem("Toggle 12-Hour Time", null, () => _useAm = !_useAm)
+                new XmbItem("Toggle 12-Hour Time", null, () => _useAm = !_useAm),
+                new XmbItem("Open Submenu", null, () =>
+                {
+                    var submenu = new XmbSubmenuScreen
+                    (
+                        null,
+                        [
+                            new XmbSubmenuScreen.Option("Option", "Value", null, (right) =>
+                            {
+                                return right ? "Value 2" : "Value";
+                            })
+                        ]
+                    );
+
+                    SwitchTo(submenu);
+                })
             ])
         ];
 
@@ -36,8 +51,6 @@ namespace FalaOS.Graphics.Interface.Xmb
             const int Margin = 30;
             const int FontSize = 8;
             const int LabelMargin = 5;
-
-            var totalWidth = _categories.Count * IconSize + (_categories.Count - 1) * Gap;
 
             for (int i = 0; i < _categories.Count; i++)
             {
@@ -192,19 +205,7 @@ namespace FalaOS.Graphics.Interface.Xmb
             if (_currentScreen is null)
                 UpdateXmb();
             else
-            {
                 _currentScreen.Update();
-
-                if (!KeyboardManager.TryReadKey(out var key))
-                    return;
-
-                switch (key.Key)
-                {
-                    case Key.Escape:
-                        Exit();
-                        break;
-                }
-            }
         }
 
         /// <summary>
@@ -215,7 +216,10 @@ namespace FalaOS.Graphics.Interface.Xmb
             if (_currentScreen is null)
                 RenderXmb();
             else
+            {
+                CanvasManager.Clear(Theme.Background);
                 _currentScreen.Render();
+            }
         }
 
         /// <summary>
