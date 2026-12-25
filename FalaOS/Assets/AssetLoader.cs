@@ -46,6 +46,16 @@ namespace FalaOS.Assets
                 /// </summary>
                 public static Png Settings { get; internal set; }
             }
+
+            /// <summary>
+            /// The left arrow icon.
+            /// </summary>
+            public static Png LeftArrow { get; internal set; }
+
+            /// <summary>
+            /// The right arrow icon.
+            /// </summary>
+            public static Png RightArrow { get; internal set; }
         }
 
         private static bool TryLoadResource(string basePath, string path, string embeddedPath, Assembly assembly, out byte[] bytes)
@@ -87,21 +97,35 @@ namespace FalaOS.Assets
             if (!TryLoadResource(BasePaths.FontsPath, "inter-regular.ttf", "FalaOS.Resources.Fonts.InterRegular.ttf",
                 asm, out var interRegBytes))
             {
-                Logger.Global.Log(LogLevel.Error, $"Failed to load Inter Regular font");
+                Logger.Global.Log(LogLevel.Error, "Failed to load Inter Regular font");
                 return false;
             }
 
             if (!TryLoadResource(BasePaths.FontsPath, "inter-bold.ttf", "FalaOS.Resources.Fonts.InterBold.ttf",
                 asm, out var interBoldBytes))
             {
-                Logger.Global.Log(LogLevel.Error, $"Failed to load Inter Bold font");
+                Logger.Global.Log(LogLevel.Error, "Failed to load Inter Bold font");
                 return false;
             }
 
             if (!TryLoadResource(BasePaths.CategoryIconsPath, "settings.png", "FalaOS.Resources.Icons.Categories.Settings.png",
                 asm, out var settingsBytes))
             {
-                Logger.Global.Log(LogLevel.Error, $"Failed to load settings icon");
+                Logger.Global.Log(LogLevel.Error, "Failed to load settings icon");
+                return false;
+            }
+
+            if (!TryLoadResource(BasePaths.IconsPath, "arrow-left.png", "FalaOS.Resources.Icons.LeftArrow.png",
+                asm, out var leftArrowBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load left arrow icon");
+                return false;
+            }
+
+            if (!TryLoadResource(BasePaths.IconsPath, "arrow-right.png", "FalaOS.Resources.Icons.RightArrow.png",
+                asm, out var rightArrowBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load right arrow icon");
                 return false;
             }
 
@@ -109,6 +133,9 @@ namespace FalaOS.Assets
             Fonts.InterBold = new(interBoldBytes);
 
             Icons.Categories.Settings = new(settingsBytes);
+
+            Icons.LeftArrow = new(leftArrowBytes);
+            Icons.RightArrow = new(rightArrowBytes);
 
             return true;
         }

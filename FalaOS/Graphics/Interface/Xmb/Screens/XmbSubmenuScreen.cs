@@ -123,6 +123,9 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             const int StartY = 100;
             const int X = 60;
             const int Margin = 10;
+            const int ArrowOffset = 18;
+            const int ArrowSize = 12;
+            const int LineMargin = 2;
             const int OptionWidth = CanvasManager.DesignWidth - X - Margin;
 
             for (int i = 0; i < _options.Count; i++)
@@ -139,6 +142,15 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     var rect = new Rectangle(X, y, OptionWidth, font.GetLineHeight(FontSize));
                     CanvasManager.TextAligned(option.Value, selected ? Theme.TextSelected : Theme.TextDim, rect,
                         HorizontalAlignment.Right, VerticalAlignment.Center, AssetLoader.Fonts.InterBold, FontSize);
+                }
+
+                if (selected)
+                {
+                    int lineY = y + FontSize + LineMargin;
+                    CanvasManager.Line(Theme.TextSelected, X, lineY, X + OptionWidth, lineY);
+
+                    var arrowY = y + (FontSize - ArrowSize) / 2;
+                    CanvasManager.Image(AssetLoader.Icons.RightArrow, X - ArrowOffset, arrowY, ArrowSize, ArrowSize);
                 }
             }
         }
