@@ -1,4 +1,5 @@
-﻿using Cosmos.Kernel.System.Graphics.Fonts;
+﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Graphics.Fonts;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -29,6 +30,23 @@ namespace FalaOS.Assets
         }
 
         /// <summary>
+        /// Each category/item icon used in the UI.
+        /// </summary>
+        public static class Icons
+        {
+            /// <summary>
+            /// Icons for a category.
+            /// </summary>
+            public static class Categories
+            {
+                /// <summary>
+                /// The "Settings" category icon.
+                /// </summary>
+                public static Png Settings { get; internal set; }
+            }
+        }
+
+        /// <summary>
         /// Loads all of the assets.
         /// </summary>
         public static bool Load()
@@ -47,8 +65,16 @@ namespace FalaOS.Assets
                 return false;
             }
 
+            if (!EmbeddedResourceLoader.TryLoadResource("FalaOS.Resources.Icons.Categories.Settings.png", asm, out var settingsBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, $"Failed to load settings icon");
+                return false;
+            }
+
             Fonts.InterRegular = new(interRegBytes);
             Fonts.InterBold = new(interBoldBytes);
+
+            Icons.Categories.Settings = new(settingsBytes);
 
             return true;
         }

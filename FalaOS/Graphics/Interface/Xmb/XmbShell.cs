@@ -15,7 +15,7 @@ namespace FalaOS.Graphics.Interface.Xmb
     {
         private static readonly List<XmbCategory> _categories =
         [
-            new XmbCategory("Settings", null,
+            new XmbCategory("Settings", AssetLoader.Icons.Categories.Settings,
             [
                 new XmbItem("System Settings"),
                 new XmbItem("Theme Settings"),
