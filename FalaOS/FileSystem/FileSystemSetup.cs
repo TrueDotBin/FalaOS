@@ -105,7 +105,7 @@ namespace FalaOS.FileSystem
                     "- ext2 filesystem");
 
                 File.WriteAllText(assetNoteFilePath, "This folder is where FalaOS stores its assets.\n" +
-                    "They can be overwritten by users, and if an asset file is not found, FalaOS loads it from embedded resources and creates a file.\n\n" +
+                    "They can be overwritten by users, and if an asset file is not found, FalaOS loads the built-in asset from embedded resources and writes it to disk.\n\n" +
                     "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
 
                 return true;
