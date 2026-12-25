@@ -120,9 +120,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         {
             const int Gap = 18;
             const int FontSize = 16;
-            const int StartY = 103;
-            const int X = 175;
-            const int OptionWidth = 215;
+            const int StartY = 100;
+            const int X = 60;
+            const int Margin = 10;
+            const int OptionWidth = CanvasManager.DesignWidth - X - Margin;
 
             for (int i = 0; i < _options.Count; i++)
             {

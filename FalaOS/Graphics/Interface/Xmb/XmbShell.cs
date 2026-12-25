@@ -84,7 +84,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
         private static void DrawOptionColumn()
         {
-            const int X = 25;
+            const int X = 27;
             const int StartY = 110;
             const int StepY = 24;
             const int IconSize = 20;
