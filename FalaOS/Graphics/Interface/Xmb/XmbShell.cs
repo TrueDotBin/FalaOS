@@ -163,6 +163,18 @@ namespace FalaOS.Graphics.Interface.Xmb
                 AssetLoader.Fonts.InterRegular
             );
 
+            CanvasManager.TextAligned
+            (
+                "Left/Right - Change category selection | Up/Down - Change item selection | " +
+                "Enter - Open",
+                Color.FromArgb(128, Color.White),
+                CanvasManager.DesignBounds,
+                HorizontalAlignment.Left,
+                VerticalAlignment.Bottom,
+                AssetLoader.Fonts.InterRegular,
+                8
+            );
+
             DrawCategoryRow();
             DrawOptionColumn();
         }
