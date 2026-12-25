@@ -112,7 +112,7 @@ namespace FalaOS.FileSystem
             }
             catch (Exception ex)
             {
-                Logger.Global.Log(LogLevel.Error, "Failed to write default files");
+                Logger.Global.Log(LogLevel.Error, $"Failed to write default files: {ex.Message}");
                 return false;
             }
         }
