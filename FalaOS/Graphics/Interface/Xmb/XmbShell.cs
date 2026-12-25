@@ -66,11 +66,12 @@ namespace FalaOS.Graphics.Interface.Xmb
         private static void DrawOptionColumn()
         {
             const int X = 25;
-            const int StartY = 90;
+            const int StartY = 110;
             const int StepY = 24;
-            const int IconSize = 16;
+            const int IconSize = 20;
             const int LabelMargin = 10;
-            const int FontSize = 12;
+            const int FontSize = 14;
+            const int ItemHeight = 24;
 
             var items = _categories[_categoryIndex].Items;
 
@@ -78,18 +79,24 @@ namespace FalaOS.Graphics.Interface.Xmb
             {
                 var item = items[i];
 
-                var y = StartY + i * StepY;
+                var offset = i - _itemIndex;
+                var y = StartY + offset * StepY - ItemHeight / 2;
                 var selected = _itemIndex == i;
 
+                var distance = Math.Abs(offset);
+                var alpha = Math.Clamp(255 - distance * 80, 0, 255);
+
                 if (item.Icon is null)
-                    CanvasManager.FillRect(selected ? Theme.IconSelected : Color.Black, X, y, IconSize, IconSize);
+                    CanvasManager.FillRect(selected ? Theme.IconSelected : Color.FromArgb(alpha, Color.Black),
+                        X, y, IconSize, IconSize);
                 else
                     CanvasManager.Image(item.Icon, X, y, IconSize, IconSize);
 
                 var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
                 var textRect = new Rectangle(X + IconSize + LabelMargin, y, IconSize, IconSize);
 
-                CanvasManager.TextAligned(item.Label, selected ? Theme.TextSelected : Theme.TextDim, textRect, HorizontalAlignment.Left,
+                CanvasManager.TextAligned(item.Label, selected ? Theme.TextSelected : Color.FromArgb(alpha, Theme.TextDim),
+                    textRect, HorizontalAlignment.Left,
                     VerticalAlignment.Center, font, FontSize);
             }
         }
@@ -175,8 +182,8 @@ namespace FalaOS.Graphics.Interface.Xmb
                 8
             );
 
-            DrawCategoryRow();
             DrawOptionColumn();
+            DrawCategoryRow();
         }
     }
 }
