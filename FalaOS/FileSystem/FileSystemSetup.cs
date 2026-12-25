@@ -91,7 +91,30 @@ namespace FalaOS.FileSystem
                 return false;
             }
 
-            return true;
+            // create some default files just because
+            try
+            {
+                var welcomeFilePath = Path.Combine(Mounts.Root, "welcome.txt");
+                var assetNoteFilePath = Path.Combine(BasePaths.AssetsPath, "note.txt");
+
+                File.WriteAllText(welcomeFilePath, "Welcome to FalaOS!\n" +
+                    "FalaOS is a PSP-like operating system made in Cosmos.\n" +
+                    "FalaOS is developed by TrueDotBin.\n\n" +
+                    "Features:\n" +
+                    "- XrossMediaBar-like UI\n" +
+                    "- ext2 filesystem");
+
+                File.WriteAllText(assetNoteFilePath, "This folder is where FalaOS stores its assets.\n" +
+                    "They can be overwritten by users, and if an asset file is not found, FalaOS loads it from embedded resources and creates a file.\n\n" +
+                    "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to write default files");
+                return false;
+            }
         }
     }
 }

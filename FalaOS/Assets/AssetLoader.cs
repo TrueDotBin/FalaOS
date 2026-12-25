@@ -52,12 +52,16 @@ namespace FalaOS.Assets
         {
             var fullPath = Path.Combine(basePath, path);
 
-            if (!File.Exists(path))
+            if (!File.Exists(fullPath))
             {
                 var loadResult = EmbeddedResourceLoader.TryLoadResource(embeddedPath, assembly, out bytes);
 
-                // save to a file so we load it from disk (and so users can drop their own icons in)
-                File.WriteAllBytes(fullPath, bytes);
+                if (loadResult)
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
+                    File.WriteAllBytes(fullPath, bytes);
+                }
+
                 return loadResult;
             }
 
