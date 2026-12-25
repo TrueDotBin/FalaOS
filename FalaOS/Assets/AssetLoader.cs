@@ -50,23 +50,23 @@ namespace FalaOS.Assets
 
         private static bool TryLoadResource(string basePath, string path, string embeddedPath, Assembly assembly, out byte[] bytes)
         {
-            var fullPath = Path.Combine(basePath, path);
-
-            if (!File.Exists(fullPath))
-            {
-                var loadResult = EmbeddedResourceLoader.TryLoadResource(embeddedPath, assembly, out bytes);
-
-                if (loadResult)
-                {
-                    Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-                    File.WriteAllBytes(fullPath, bytes);
-                }
-
-                return loadResult;
-            }
-
             try
             {
+                var fullPath = Path.Combine(basePath, path);
+
+                if (!File.Exists(fullPath))
+                {
+                    var loadResult = EmbeddedResourceLoader.TryLoadResource(embeddedPath, assembly, out bytes);
+
+                    if (loadResult)
+                    {
+                        Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
+                        File.WriteAllBytes(fullPath, bytes);
+                    }
+
+                    return loadResult;
+                }
+
                 bytes = File.ReadAllBytes(fullPath);
                 return true;
             }
