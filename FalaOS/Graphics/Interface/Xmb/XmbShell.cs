@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
+using FalaOS.Graphics.Interface.Xmb.Screens;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -19,7 +20,7 @@ namespace FalaOS.Graphics.Interface.Xmb
         [
             new XmbCategory("Settings", AssetLoader.Icons.Categories.Settings,
             [
-                new XmbItem("System Settings"),
+                new XmbItem("System Settings", null, () => SwitchTo(new TestScreen())),
                 new XmbItem("Theme Settings"),
                 new XmbItem("Date & Time", null, () => _useAm = !_useAm)
             ])
@@ -27,6 +28,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
         private static int _categoryIndex = 0;
         private static int _itemIndex = 0;
+        private static IXmbScreen? _currentScreen;
 
         private static void DrawCategoryRow()
         {
@@ -103,14 +105,12 @@ namespace FalaOS.Graphics.Interface.Xmb
             }
         }
 
-        /// <summary>
-        /// Updates the graphical shell's components.
-        /// </summary>
-        public static void Update()
+        private static void UpdateXmb()
         {
             WaveRenderer.Update();
 
-            if (!KeyboardManager.TryReadKey(out var key)) return;
+            if (!KeyboardManager.TryReadKey(out var key))
+                return;
 
             switch (key.Key)
             {
@@ -150,10 +150,7 @@ namespace FalaOS.Graphics.Interface.Xmb
             }
         }
 
-        /// <summary>
-        /// Renders the graphical shell onto the currently active graphical canvas.
-        /// </summary>
-        public static void Render()
+        private static void RenderXmb()
         {
             var now = DateTime.Now;
             var nowFormatted = now.ToString(_useAm ? "dd/MM hh:mm tt" : "dd/MM HH:mm");
@@ -186,6 +183,56 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             DrawOptionColumn();
             DrawCategoryRow();
+        }
+
+        /// <summary>
+        /// Updates the graphical shell's components, or the current <see cref="IXmbScreen"/>.
+        /// </summary>
+        public static void Update()
+        {
+            if (_currentScreen is null)
+                UpdateXmb();
+            else
+            {
+                _currentScreen.Update();
+
+                if (!KeyboardManager.TryReadKey(out var key))
+                    return;
+
+                switch (key.Key)
+                {
+                    case Key.Escape:
+                        Exit();
+                        break;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Renders the graphical shell (or the current <see cref="IXmbScreen"/>) onto the currently active graphical canvas.
+        /// </summary>
+        public static void Render()
+        {
+            if (_currentScreen is null)
+                RenderXmb();
+            else
+                _currentScreen.Render();
+        }
+
+        /// <summary>
+        /// Switches the current <see cref="IXmbScreen"/> to the provided <paramref name="screen"/>.
+        /// </summary>
+        /// <param name="screen">The screen to switch to.</param>
+        public static void SwitchTo(IXmbScreen screen)
+            => _currentScreen = screen;
+
+        /// <summary>
+        /// Closes the current <see cref="IXmbScreen"/> and goes back to XMB.
+        /// </summary>
+        public static void Exit()
+        {
+            _currentScreen?.Exit();
+            _currentScreen = null;
         }
     }
 }
