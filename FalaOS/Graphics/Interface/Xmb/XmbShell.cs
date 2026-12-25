@@ -71,11 +71,14 @@ namespace FalaOS.Graphics.Interface.Xmb
                 else
                     CanvasManager.Image(category.Icon, x, Margin, size, size);
 
-                var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
-                var textRect = new Rectangle(x, Margin, size, size + LabelMargin + font.GetLineHeight(FontSize));
+                if (selected)
+                {
+                    var font = AssetLoader.Fonts.InterBold;
+                    var textRect = new Rectangle(x, Margin, size, size + LabelMargin + font.GetLineHeight(FontSize));
 
-                CanvasManager.TextAligned(category.Label, selected ? Theme.TextSelected : Theme.TextDim, textRect, HorizontalAlignment.Center,
-                    VerticalAlignment.Bottom, font, FontSize);
+                    CanvasManager.TextAligned(category.Label, selected ? Theme.TextSelected : Theme.TextDim, textRect, HorizontalAlignment.Center,
+                        VerticalAlignment.Bottom, font, FontSize);
+                }
             }
         }
 
@@ -108,12 +111,15 @@ namespace FalaOS.Graphics.Interface.Xmb
                 else
                     CanvasManager.Image(item.Icon, X, y, IconSize, IconSize);
 
-                var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
-                var textRect = new Rectangle(X + IconSize + LabelMargin, y, IconSize, IconSize);
+                if (selected)
+                {
+                    var font = AssetLoader.Fonts.InterBold;
+                    var textRect = new Rectangle(X + IconSize + LabelMargin, y, IconSize, IconSize);
 
-                CanvasManager.TextAligned(item.Label, selected ? Theme.TextSelected : Color.FromArgb(alpha, Theme.TextDim),
-                    textRect, HorizontalAlignment.Left,
-                    VerticalAlignment.Center, font, FontSize);
+                    CanvasManager.TextAligned(item.Label, selected ? Theme.TextSelected : Color.FromArgb(alpha, Theme.TextDim),
+                        textRect, HorizontalAlignment.Left,
+                        VerticalAlignment.Center, font, FontSize);
+                }
             }
         }
 
