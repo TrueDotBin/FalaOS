@@ -91,7 +91,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 case Key.LeftArrow:
                     {
                         var option = _options[_index];
-                        option.Value = option.OnAdjust?.Invoke(false);
+                        
+                        var newValue = option.OnAdjust?.Invoke(false);
+                        if (newValue is not null)
+                            option.Value = newValue;
 
                         break;
                     }
@@ -99,7 +102,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 case Key.RightArrow:
                     {
                         var option = _options[_index];
-                        option.Value = option.OnAdjust?.Invoke(true);
+
+                        var newValue = option.OnAdjust?.Invoke(true);
+                        if (newValue is not null)
+                            option.Value = newValue;
 
                         break;
                     }
