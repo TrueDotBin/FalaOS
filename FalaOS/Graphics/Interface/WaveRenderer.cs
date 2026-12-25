@@ -57,8 +57,7 @@ namespace FalaOS.Graphics.Interface
             for (int x = 0; x < CanvasManager.DesignWidth; x++)
             {
                 var y = baseY + amp * MathF.Sin(freq * x + phase);
-                var iy = (int)y;
-                CanvasManager.FillRect(color, x, iy, 2, CanvasManager.DesignHeight - iy);
+                CanvasManager.FillRect(color, x, (int)y, 2, CanvasManager.DesignHeight);
             }
         }
     }
