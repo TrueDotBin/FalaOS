@@ -96,6 +96,8 @@ namespace FalaOS.FileSystem
                 return false;
             }
 
+            Success = true;
+
             // create some default files just because
             try
             {
@@ -115,7 +117,6 @@ namespace FalaOS.FileSystem
                         "They can be overwritten by users, and if an asset file is not found, FalaOS loads the built-in asset from embedded resources and writes it to disk.\n\n" +
                         "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
 
-                Success = true;
                 return true;
             }
             catch (Exception ex)

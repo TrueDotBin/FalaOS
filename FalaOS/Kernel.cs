@@ -19,18 +19,24 @@ namespace FalaOS
             if (!FileSystemSetup.Initialize())
             {
                 Logger.Global.Log(LogLevel.Error, "File system initialization failed");
+
+                Stop();
                 return;
             }
 
             if (!AssetLoader.Load())
             {
                 Logger.Global.Log(LogLevel.Error, "Asset initialization failed");
+
+                Stop();
                 return;
             }
 
             if (!SystemConfig.Load(BasePaths.EtcPath))
             {
                 Logger.Global.Log(LogLevel.Error, "Config load failed");
+
+                Stop();
                 return;
             }
 
@@ -43,6 +49,12 @@ namespace FalaOS
             XmbShell.Update();
             XmbShell.Render();
             CanvasManager.Display();
+        }
+
+        protected override void AfterRun()
+        {
+            if (!SystemConfig.Save(BasePaths.ConfigFilePath))
+                Logger.Global.Log(LogLevel.Error, "Failed to save config file");
         }
     }
 }
