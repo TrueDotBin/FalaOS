@@ -36,5 +36,10 @@ namespace FalaOS.Graphics.Interface
         /// The fill of the currently selected category icon.
         /// </summary>
         public static readonly Color IconSelected = Color.White;
+
+        /// <summary>
+        /// The background of a dialog.
+        /// </summary>
+        public static readonly Color DialogBackground = Color.FromArgb(180, 128, 128, 128);
     }
 }

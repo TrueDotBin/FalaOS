@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Graphics.Fonts;
+using FalaOS.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -111,13 +112,13 @@ namespace FalaOS.Graphics
         /// Draws a rectangle (design-space coordinates).
         /// </summary>
         public static void Rect(Color color, int x, int y, int width, int height)
-            => Canvas!.DrawRectangle(color, X(x), Y(y), S(width), S(height));
+            => Canvas!.DrawBlendedRectangle(color, X(x), Y(y), S(width), S(height));
 
         /// <summary>
         /// Draws a rectangle with a solid color fill (design-space coordinates).
         /// </summary>
         public static void FillRect(Color color, int x, int y, int width, int height)
-            => Canvas!.DrawFilledRectangle(color, X(x), Y(y), S(width), S(height));
+            => Canvas!.DrawBlendedFilledRectangle(color, X(x), Y(y), S(width), S(height));
 
         /// <summary>
         /// Draws a string with the provided TrueType font (design-space coordinates).
@@ -129,9 +130,9 @@ namespace FalaOS.Graphics
         /// Draws a string with the provided TrueType font, and aligns it to the provided horizontal and vertical alignment (design-space coordinates).
         /// </summary>
         public static void TextAligned(string text, Color color, int boundsX, int boundsY, int boundsWidth, int boundsHeight,
-            HorizontalAlignment horizontal, VerticalAlignment vertical, TrueTypeFont font, int size = 16)
+            HorizontalAlignment horizontal, VerticalAlignment vertical, TrueTypeFont font, int size = 16, int offsetX = 0, int offsetY = 0)
         {
-            var rect = new Rectangle(boundsX, boundsY, boundsWidth, boundsHeight);
+            var rect = new Rectangle(boundsX + offsetX, boundsY + offsetY, boundsWidth, boundsHeight);
             TextAligned(text, color, rect, horizontal, vertical, font, size);
         }
 
@@ -139,10 +140,10 @@ namespace FalaOS.Graphics
         /// Draws a string with the provided TrueType font, and aligns it to the provided horizontal and vertical alignment (design-space coordinates).
         /// </summary>
         public static void TextAligned(string text, Color color, Rectangle bounds, HorizontalAlignment horizontal,
-            VerticalAlignment vertical, TrueTypeFont font, int size = 16)
+            VerticalAlignment vertical, TrueTypeFont font, int size = 16, int offsetX = 0, int offsetY = 0)
         {
-            bounds.X = X(bounds.X);
-            bounds.Y = Y(bounds.Y);
+            bounds.X = X(bounds.X + offsetX);
+            bounds.Y = Y(bounds.Y + offsetY);
             bounds.Width = S(bounds.Width);
             bounds.Height = S(bounds.Height);
 

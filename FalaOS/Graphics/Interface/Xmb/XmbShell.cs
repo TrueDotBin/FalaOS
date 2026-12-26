@@ -65,7 +65,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             new XmbCategory("Photo", AssetLoader.Icons.Categories.Photo,
             [
-                new XmbItem("Memory Stick", AssetLoader.Icons.Items.MemoryStick)
+                new XmbItem("Memory Stick", AssetLoader.Icons.Items.MemoryStick, () => XmbDialogManager.Open("Not implemented yet"))
             ])
         ];
 
@@ -237,10 +237,16 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// </summary>
         public static void Update()
         {
-            if (_currentScreen is null)
-                UpdateXmb();
+            if (!XmbDialogManager.IsAnyDialogOpen)
+                if (_currentScreen is null)
+                    UpdateXmb();
+                else
+                    _currentScreen.Update();
             else
-                _currentScreen.Update();
+            {
+                WaveRenderer.Update();
+                XmbDialogManager.Update();
+            }
         }
 
         /// <summary>
@@ -255,6 +261,9 @@ namespace FalaOS.Graphics.Interface.Xmb
                 CanvasManager.Clear(Theme.Background);
                 _currentScreen.Render();
             }
+
+            if (XmbDialogManager.IsAnyDialogOpen)
+                XmbDialogManager.Render();
         }
 
         /// <summary>
