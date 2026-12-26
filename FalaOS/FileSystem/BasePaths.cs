@@ -39,6 +39,18 @@ namespace FalaOS.FileSystem
         public static readonly string FontsPath =
             Path.Combine(AssetsPath, "fonts");
 
+        /// <summary>
+        /// The directory where FalaOS stores its configuration.
+        /// </summary>
+        public static readonly string EtcPath =
+            Path.Combine(Mounts.Root, "etc");
+
+        /// <summary>
+        /// The file where FalaOS stores its user configuration.
+        /// </summary>
+        public static readonly string ConfigFilePath =
+            Path.Combine(EtcPath, "config.cfg");
+
         static BasePaths()
         {
             Directory.CreateDirectory(AssetsPath);
@@ -46,6 +58,7 @@ namespace FalaOS.FileSystem
             Directory.CreateDirectory(CategoryIconsPath);
             Directory.CreateDirectory(FontsPath);
             Directory.CreateDirectory(ItemIconsPath);
+            Directory.CreateDirectory(EtcPath);
         }
     }
 }

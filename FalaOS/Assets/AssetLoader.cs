@@ -56,6 +56,21 @@ namespace FalaOS.Assets
                 /// The "Settings -> About" item icon.
                 /// </summary>
                 public static Png Info { get; internal set; }
+
+                /// <summary>
+                /// The "Settings -> System Settings" item icon.
+                /// </summary>
+                public static Png SystemSettings { get; internal set; }
+
+                /// <summary>
+                /// The "Settings -> Power Off" item icon.
+                /// </summary>
+                public static Png PowerOff { get; internal set; }
+
+                /// <summary>
+                /// The "Settings -> Restart" item icon.
+                /// </summary>
+                public static Png Restart { get; internal set; }
             }
 
             /// <summary>
@@ -140,11 +155,31 @@ namespace FalaOS.Assets
                 return false;
             }
 
-
             if (!TryLoadResource(BasePaths.ItemIconsPath, "info.png", "FalaOS.Resources.Icons.Items.Info.png",
                 asm, out var infoBytes))
             {
                 Logger.Global.Log(LogLevel.Error, "Failed to load information icon");
+                return false;
+            }
+
+            if (!TryLoadResource(BasePaths.ItemIconsPath, "power-off.png", "FalaOS.Resources.Icons.Items.PowerOff.png",
+                asm, out var powerOffBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load power off icon");
+                return false;
+            }
+
+            if (!TryLoadResource(BasePaths.ItemIconsPath, "restart.png", "FalaOS.Resources.Icons.Items.Restart.png",
+                asm, out var restartBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load restart icon");
+                return false;
+            }
+
+            if (!TryLoadResource(BasePaths.ItemIconsPath, "system-settings.png", "FalaOS.Resources.Icons.Items.SysSettings.png",
+                asm, out var sysSettingsBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load System Settings icon");
                 return false;
             }
 
@@ -157,6 +192,9 @@ namespace FalaOS.Assets
             Icons.RightArrow = new(rightArrowBytes);
 
             Icons.Items.Info = new(infoBytes);
+            Icons.Items.SystemSettings = new(sysSettingsBytes);
+            Icons.Items.PowerOff = new(powerOffBytes);
+            Icons.Items.Restart = new(restartBytes);
 
             return true;
         }

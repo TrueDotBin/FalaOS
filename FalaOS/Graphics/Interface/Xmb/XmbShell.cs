@@ -1,8 +1,10 @@
 ﻿using Cosmos.Kernel.System.FileSystem;
 using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
+using FalaOS.Config;
 using FalaOS.FileSystem;
 using FalaOS.Graphics.Interface.Xmb.Screens;
+using FalaOS.Power;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -20,7 +22,22 @@ namespace FalaOS.Graphics.Interface.Xmb
         [
             new XmbCategory("Settings", AssetLoader.Icons.Categories.Settings,
             [
-                new XmbItem("System Information", AssetLoader.Icons.Items.Info, () =>
+                new XmbItem("System Settings", AssetLoader.Icons.Items.SystemSettings, () =>
+                {
+                    var info = new XmbSubmenuScreen(AssetLoader.Icons.Items.SystemSettings,
+                    [
+                        new XmbSubmenuScreen.Option("Time Format", SystemConfig.Use24HourClock ? "24-Hour" : "12-Hour",
+                            onAdjust: (_) =>
+                        {
+                            SystemConfig.Use24HourClock = !SystemConfig.Use24HourClock;
+                            return SystemConfig.Use24HourClock ? "24-Hour" : "12-Hour";
+                        })
+                    ]);
+
+                    SwitchTo(info);
+                }),
+
+                new XmbItem("About", AssetLoader.Icons.Items.Info, () =>
                 {
                     var canvas = CanvasManager.Canvas!;
 
@@ -40,7 +57,10 @@ namespace FalaOS.Graphics.Interface.Xmb
                     ]);
 
                     SwitchTo(info);
-                })
+                }),
+
+                new XmbItem("Power Off", AssetLoader.Icons.Items.PowerOff, () => PowerManager.Shutdown()),
+                new XmbItem("Restart", AssetLoader.Icons.Items.Restart, () => PowerManager.Reboot())
             ])
         ];
 
@@ -175,7 +195,7 @@ namespace FalaOS.Graphics.Interface.Xmb
         private static void RenderXmb()
         {
             var now = DateTime.Now;
-            var nowFormatted = now.ToString("dd/MM HH:mm");
+            var nowFormatted = SystemConfig.Use24HourClock ? now.ToString("dd/MM HH:mm") : now.ToString("dd/MM hh:mm tt");
 
             CanvasManager.Clear(Theme.Background);
 

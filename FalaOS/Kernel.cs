@@ -1,5 +1,6 @@
 using Cosmos.Kernel.System.Graphics;
 using FalaOS.Assets;
+using FalaOS.Config;
 using FalaOS.FileSystem;
 using FalaOS.Graphics;
 using FalaOS.Graphics.Interface.Xmb;
@@ -24,6 +25,12 @@ namespace FalaOS
             if (!AssetLoader.Load())
             {
                 Logger.Global.Log(LogLevel.Error, "Asset initialization failed");
+                return;
+            }
+
+            if (!SystemConfig.Load(BasePaths.EtcPath))
+            {
+                Logger.Global.Log(LogLevel.Error, "Config load failed");
                 return;
             }
 
