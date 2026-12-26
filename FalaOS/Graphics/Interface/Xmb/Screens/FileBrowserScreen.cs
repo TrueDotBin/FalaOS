@@ -16,17 +16,24 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// </summary>
         public Action<string>? OnFile { get; }
 
-        public FileBrowserScreen(Image? icon, string path, Action<string>? onFile) : base(icon, GenerateOptionsFromDirEntry(path, onFile))
+        private string[] _filters = [];
+
+        public FileBrowserScreen(Image? icon, string path, Action<string>? onFile, params string[] filters) :
+            base(icon, GenerateOptionsFromDirEntry(path, onFile, filters))
         {
             OnFile = OnFile;
+            _filters = filters;
         }
 
-        private static List<Option> GenerateOptionsFromDirEntry(string path, Action<string>? onFile)
+        private static List<Option> GenerateOptionsFromDirEntry(string path, Action<string>? onFile, string[] filters)
         {
             var options = new List<Option>();
 
             var dirs = Directory.GetDirectories(path);
-            var files = Directory.GetFiles(path);
+
+            var files = Directory.GetFiles(path)
+                .Where(f => filters.Length == 0 || filters.Contains(Path.GetExtension(f), StringComparer.OrdinalIgnoreCase))
+                .ToList();
 
             var parent = Directory.GetParent(path);
 
