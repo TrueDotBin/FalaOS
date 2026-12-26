@@ -3,6 +3,8 @@ using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
 using FalaOS.Config;
 using FalaOS.FileSystem;
+using FalaOS.Graphics.Animation;
+using FalaOS.Graphics.Interface.Animation;
 using FalaOS.Graphics.Interface.Xmb.Screens;
 using FalaOS.Power;
 using System;
@@ -237,6 +239,9 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// </summary>
         public static void Update()
         {
+            AnimationManager.Update();
+            TweenManager.Update();
+
             if (!XmbDialogManager.IsAnyDialogOpen)
                 if (_currentScreen is null)
                     UpdateXmb();
