@@ -28,6 +28,12 @@ namespace FalaOS.FileSystem
             Path.Combine(IconsPath, "categories");
 
         /// <summary>
+        /// The directory where FalaOS stores its category item icons.
+        /// </summary>
+        public static readonly string ItemIconsPath =
+            Path.Combine(IconsPath, "items");
+
+        /// <summary>
         /// The directory where FalaOS stores its system fonts.
         /// </summary>
         public static readonly string FontsPath =
@@ -39,6 +45,7 @@ namespace FalaOS.FileSystem
             Directory.CreateDirectory(IconsPath);
             Directory.CreateDirectory(CategoryIconsPath);
             Directory.CreateDirectory(FontsPath);
+            Directory.CreateDirectory(ItemIconsPath);
         }
     }
 }

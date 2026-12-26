@@ -97,16 +97,18 @@ namespace FalaOS.FileSystem
                 var welcomeFilePath = Path.Combine(Mounts.Root, "welcome.txt");
                 var assetNoteFilePath = Path.Combine(BasePaths.AssetsPath, "note.txt");
 
-                File.WriteAllText(welcomeFilePath, "Welcome to FalaOS!\n" +
-                    "FalaOS is a PSP-like operating system made in Cosmos.\n" +
-                    "FalaOS is developed by TrueDotBin.\n\n" +
-                    "Features:\n" +
-                    "- XrossMediaBar-like UI\n" +
-                    "- ext2 filesystem");
+                if (!File.Exists(welcomeFilePath))
+                    File.WriteAllText(welcomeFilePath, $"Welcome to FalaOS {FalaInformation.Version}!\n" +
+                        "FalaOS is a PSP-like operating system made in Cosmos.\n" +
+                        $"FalaOS is developed by {FalaInformation.Developer}.\n\n" +
+                        "Features:\n" +
+                        "- XrossMediaBar-like UI\n" +
+                        "- ext2 filesystem");
 
-                File.WriteAllText(assetNoteFilePath, "This folder is where FalaOS stores its assets.\n" +
-                    "They can be overwritten by users, and if an asset file is not found, FalaOS loads the built-in asset from embedded resources and writes it to disk.\n\n" +
-                    "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
+                if (!File.Exists(assetNoteFilePath))
+                    File.WriteAllText(assetNoteFilePath, "This folder is where FalaOS stores its assets.\n" +
+                        "They can be overwritten by users, and if an asset file is not found, FalaOS loads the built-in asset from embedded resources and writes it to disk.\n\n" +
+                        "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
 
                 return true;
             }

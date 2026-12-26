@@ -48,6 +48,17 @@ namespace FalaOS.Assets
             }
 
             /// <summary>
+            /// Icons for an item.
+            /// </summary>
+            public static class Items
+            {
+                /// <summary>
+                /// The "Settings -> About" item icon.
+                /// </summary>
+                public static Png Info { get; internal set; }
+            }
+
+            /// <summary>
             /// The left arrow icon.
             /// </summary>
             public static Png LeftArrow { get; internal set; }
@@ -129,6 +140,14 @@ namespace FalaOS.Assets
                 return false;
             }
 
+
+            if (!TryLoadResource(BasePaths.ItemIconsPath, "info.png", "FalaOS.Resources.Icons.Items.Info.png",
+                asm, out var infoBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load information icon");
+                return false;
+            }
+
             Fonts.InterRegular = new(interRegBytes);
             Fonts.InterBold = new(interBoldBytes);
 
@@ -136,6 +155,8 @@ namespace FalaOS.Assets
 
             Icons.LeftArrow = new(leftArrowBytes);
             Icons.RightArrow = new(rightArrowBytes);
+
+            Icons.Items.Info = new(infoBytes);
 
             return true;
         }

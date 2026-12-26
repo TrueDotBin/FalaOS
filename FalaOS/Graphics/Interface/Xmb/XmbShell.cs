@@ -1,5 +1,7 @@
-﻿using Cosmos.Kernel.System.Input;
+﻿using Cosmos.Kernel.System.FileSystem;
+using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
+using FalaOS.FileSystem;
 using FalaOS.Graphics.Interface.Xmb.Screens;
 using System;
 using System.Collections.Generic;
@@ -14,28 +16,25 @@ namespace FalaOS.Graphics.Interface.Xmb
     /// </summary>
     public static class XmbShell
     {
-        private static bool _useAm = false;
-
         private static readonly List<XmbCategory> _categories =
         [
             new XmbCategory("Settings", AssetLoader.Icons.Categories.Settings,
             [
-                new XmbItem("Switch to Test Screen", null, () => SwitchTo(new TestScreen())),
-                new XmbItem("Toggle 12-Hour Time", null, () => _useAm = !_useAm),
-                new XmbItem("Open Submenu", null, () =>
+                new XmbItem("System Information", AssetLoader.Icons.Items.Info, () =>
                 {
-                    var submenu = new XmbSubmenuScreen
-                    (
-                        null,
-                        [
-                            new XmbSubmenuScreen.Option("Option", "Value", null, (right) =>
-                            {
-                                return right ? "Value 2" : "Value";
-                            })
-                        ]
-                    );
+                    var canvas = CanvasManager.Canvas!;
 
-                    SwitchTo(submenu);
+                    var info = new XmbSubmenuScreen(AssetLoader.Icons.Items.Info,
+                    [
+                        new XmbSubmenuScreen.Option("Version", FalaInformation.Version),
+                        new XmbSubmenuScreen.Option("Developer", FalaInformation.Developer),
+                        new XmbSubmenuScreen.Option("Cosmos Version", Kernel.VersionString),
+                        new XmbSubmenuScreen.Option("Mounted At", Mounts.Root),
+                        new XmbSubmenuScreen.Option("Mount Count", VfsManager.Mounts.Count.ToString()),
+                        new XmbSubmenuScreen.Option("Resolution", $"{canvas.Width}x{canvas.Height}")
+                    ]);
+
+                    SwitchTo(info);
                 })
             ])
         ];
@@ -171,7 +170,7 @@ namespace FalaOS.Graphics.Interface.Xmb
         private static void RenderXmb()
         {
             var now = DateTime.Now;
-            var nowFormatted = now.ToString(_useAm ? "dd/MM hh:mm tt" : "dd/MM HH:mm");
+            var nowFormatted = now.ToString("dd/MM HH:mm");
 
             CanvasManager.Clear(Theme.Background);
 
