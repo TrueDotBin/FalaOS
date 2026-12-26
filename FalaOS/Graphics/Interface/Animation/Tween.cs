@@ -62,11 +62,20 @@ namespace FalaOS.Graphics.Interface.Animation
         /// </summary>
         public void Update()
         {
+            _elapsed += AnimationManager.DeltaTime;
             if (Done)
                 return;
 
             OnUpdate?.Invoke(Value);
-            _elapsed += AnimationManager.DeltaTime;
+        }
+
+        /// <summary>
+        /// Marks this tween as completed.
+        /// </summary>
+        public void Complete()
+        {
+            OnUpdate?.Invoke(To);
+            _elapsed = Duration;
         }
     }
 }

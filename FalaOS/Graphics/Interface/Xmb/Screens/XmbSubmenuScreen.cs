@@ -76,7 +76,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         private void UpdateTween()
         {
             if (_slide is not null)
-                TweenManager.Cancel(_slide);
+                TweenManager.Complete(_slide);
 
             _slide = TweenManager.Add(new Tween(_displayIndex, _index, 0.12f, v => _displayIndex = v, Easing.EaseOut));
         }

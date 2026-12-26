@@ -123,10 +123,10 @@ namespace FalaOS.Graphics.Interface.Xmb
         private static void UpdateTween()
         {
             if (_categorySlide is not null)
-                TweenManager.Cancel(_categorySlide);
+                TweenManager.Complete(_categorySlide);
 
             if (_itemSlide is not null)
-                TweenManager.Cancel(_itemSlide);
+                TweenManager.Complete(_itemSlide);
 
             _categorySlide = TweenManager.Add(new(_categoryDisplayIndex, _categoryIndex, 0.15f, v => _categoryDisplayIndex = v, Easing.EaseOut));
             _itemSlide = TweenManager.Add(new(_itemDisplayIndex, _itemIndex, 0.15f, v => _itemDisplayIndex = v, Easing.EaseOut));

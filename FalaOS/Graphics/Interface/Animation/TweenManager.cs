@@ -35,10 +35,21 @@ namespace FalaOS.Graphics.Animation
         }
 
         /// <summary>
+        /// Marks a specific tween as complete.
+        /// </summary>
+        public static void Complete(Tween tween)
+        {
+            tween.Complete();
+            _active.Remove(tween);
+        }
+
+        /// <summary>
         /// Cancels a specific tween.
         /// </summary>
         public static void Cancel(Tween tween)
-            => _active.Remove(tween);
+        {
+            _active.Remove(tween);
+        }
 
         /// <summary>
         /// Cancels all active tweens.
