@@ -2,6 +2,8 @@
 using Cosmos.Kernel.System.Graphics.Fonts;
 using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
+using FalaOS.Graphics.Animation;
+using FalaOS.Graphics.Interface.Animation;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -55,6 +57,9 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
 
         private readonly List<Option> _options = options;
         private int _index;
+        private float _displayIndex;
+
+        private Tween? _slide;
 
         private void DrawIcon()
         {
@@ -66,6 +71,11 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 CanvasManager.FillRect(Theme.IconSelected, X, Y, IconSize, IconSize);
             else
                 CanvasManager.Image(Icon, X, Y, IconSize, IconSize);
+        }
+        
+        private void UpdateTween()
+        {
+            _slide = TweenManager.Add(new Tween(_displayIndex, _index, 0.12f));
         }
 
         /// <inheritdoc/>
@@ -80,20 +90,34 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 if (opt.OnRefresh is not null && opt.OnAdjust is null)
                     opt.Value = opt.OnRefresh.Invoke();
 
-            if (!KeyboardManager.TryReadKey(out var key))
+            if (_slide is not null)
+            {
+                _displayIndex = _slide.Value;
+
+                if (_slide.Done)
+                    _slide = null;
+            }
+
+                        if (!KeyboardManager.TryReadKey(out var key))
                 return;
 
             switch (key.Key)
             {
                 case Key.UpArrow:
                     if (_index > 0)
+                    {
                         _index--;
+                        UpdateTween();
+                    }
 
                     break;
 
                 case Key.DownArrow:
                     if (_index < _options.Count - 1)
+                    {
                         _index++;
+                        UpdateTween();
+                    }
 
                     break;
 
@@ -142,8 +166,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 var selected = i == _index;
                 var option = _options[i];
 
-                var offset = i - _index;
-                var y = StartY + offset * Gap;
+                var offset = i - _displayIndex;
+                var y = (int)(StartY + offset * Gap);
 
                 if (y < 0 || y > CanvasManager.DesignHeight)
                     continue;

@@ -73,6 +73,13 @@ namespace FalaOS.Graphics.Interface.Xmb
 
         private static int _categoryIndex = 0;
         private static int _itemIndex = 0;
+
+        private static float _categoryDisplayIndex;
+        private static float _itemDisplayIndex;
+
+        private static Tween? _categorySlide;
+        private static Tween? _itemSlide;
+
         private static IXmbScreen? _currentScreen;
 
         private static void DrawCategoryRow()
@@ -85,9 +92,9 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             for (int i = 0; i < _categories.Count; i++)
             {
-                var offset = i - _categoryIndex;
+                var offset = i - _categoryDisplayIndex;
                 var cx = Margin + offset * (IconSize + Gap);
-                var x = cx - (IconSize / 2);
+                var x = (int)(cx - (IconSize / 2));
 
                 var selected = i == _categoryIndex;
                 var category = _categories[i];
@@ -113,6 +120,12 @@ namespace FalaOS.Graphics.Interface.Xmb
             }
         }
 
+        private static void UpdateTween()
+        {
+            _categorySlide = TweenManager.Add(new(_categoryDisplayIndex, _categoryIndex, 0.15f));
+            _itemSlide = TweenManager.Add(new(_itemDisplayIndex, _itemIndex, 0.15f));
+        }
+
         private static void DrawOptionColumn()
         {
             const int X = 27;
@@ -129,18 +142,18 @@ namespace FalaOS.Graphics.Interface.Xmb
             {
                 var item = items[i];
 
-                var offset = i - _itemIndex;
-                var y = StartY + offset * StepY - ItemHeight / 2;
+                var offset = i - _itemDisplayIndex;
+                var y = (int)(StartY + offset * StepY - ItemHeight / 2);
                 var selected = _itemIndex == i;
 
                 var distance = Math.Abs(offset);
-                var alpha = Math.Clamp(255 - distance * 80, 0, 255);
+                var alpha = (int)Math.Clamp(255 - distance * 80, 0, 255);
 
                 if (item.Icon is null)
                     CanvasManager.FillRect(selected ? Theme.IconSelected : Color.FromArgb(alpha, Color.Black),
                         X, y, IconSize, IconSize);
                 else
-                    CanvasManager.Image(item.Icon, X, y, IconSize, IconSize);
+                    CanvasManager.Image(item.Icon, X, y, IconSize, IconSize, (byte)alpha);
 
                 if (selected)
                 {
@@ -158,6 +171,22 @@ namespace FalaOS.Graphics.Interface.Xmb
         {
             WaveRenderer.Update();
 
+            if (_categorySlide is not null)
+            {
+                _categoryDisplayIndex = _categorySlide.Value;
+
+                if (_categorySlide.Done)
+                    _categorySlide = null;
+            }
+
+            if (_itemSlide is not null)
+            {
+                _itemDisplayIndex = _itemSlide.Value;
+
+                if (_itemSlide.Done)
+                    _itemSlide = null;
+            }
+
             if (!KeyboardManager.TryReadKey(out var key))
                 return;
 
@@ -168,6 +197,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                     {
                         _categoryIndex--;
                         _itemIndex = 0;
+                        UpdateTween();
                     }
 
                     break;
@@ -177,19 +207,26 @@ namespace FalaOS.Graphics.Interface.Xmb
                     {
                         _categoryIndex++;
                         _itemIndex = 0;
+                        UpdateTween();
                     }
 
                     break;
 
                 case Key.UpArrow:
                     if (_itemIndex > 0)
+                    {
                         _itemIndex--;
+                        UpdateTween();
+                    }
 
                     break;
 
                 case Key.DownArrow:
                     if (_itemIndex < _categories[_categoryIndex].Items.Count - 1)
+                    {
                         _itemIndex++;
+                        UpdateTween();
+                    }
 
                     break;
 
