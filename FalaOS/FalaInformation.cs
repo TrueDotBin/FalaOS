@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 namespace FalaOS
@@ -18,5 +19,12 @@ namespace FalaOS
         /// The developer of FalaOS.
         /// </summary>
         public const string Developer = "true.bin";
+
+        private static Stopwatch _sw = Stopwatch.StartNew();
+
+        /// <summary>
+        /// The uptime in a <see cref="TimeSpan"/> since the system started.
+        /// </summary>
+        public static TimeSpan Uptime => _sw.Elapsed;
     }
 }

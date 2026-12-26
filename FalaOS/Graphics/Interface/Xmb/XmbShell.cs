@@ -31,7 +31,12 @@ namespace FalaOS.Graphics.Interface.Xmb
                         new XmbSubmenuScreen.Option("Cosmos Version", Kernel.VersionString),
                         new XmbSubmenuScreen.Option("Mounted At", Mounts.Root),
                         new XmbSubmenuScreen.Option("Mount Count", VfsManager.Mounts.Count.ToString()),
-                        new XmbSubmenuScreen.Option("Resolution", $"{canvas.Width}x{canvas.Height}")
+                        new XmbSubmenuScreen.Option("Resolution", $"{canvas.Width}x{canvas.Height}"),
+                        new XmbSubmenuScreen.Option("Uptime", onRefresh: () =>
+                        {
+                            var uptime = FalaInformation.Uptime;
+                            return $"{uptime.Hours:00}h {uptime.Minutes:00}m {uptime.Seconds:00}s";
+                        })
                     ]);
 
                     SwitchTo(info);

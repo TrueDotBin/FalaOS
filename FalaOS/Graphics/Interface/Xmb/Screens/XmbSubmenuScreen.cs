@@ -20,7 +20,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// A single option row in a submenu.
         /// </summary>
         public sealed class Option(string label, string? value = null, Action? activated = null,
-            Func<bool, string?>? onAdjust = null)
+            Func<bool, string?>? onAdjust = null, Func<string>? onRefresh = null)
         {
             /// <summary>
             /// The row label (left side).
@@ -41,6 +41,11 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             /// Optional left/right value cycling (returns new value string).
             /// </summary>
             public Func<bool, string?>? OnAdjust { get; } = onAdjust;
+
+            /// <summary>
+            /// The function that is called whenever this option reports that its value is dynamic.
+            /// </summary>
+            public Func<string>? OnRefresh { get; } = onRefresh;
         }
 
         /// <summary>
@@ -70,6 +75,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         public void Update()
         {
             WaveRenderer.Update();
+
+            foreach (var opt in _options)
+                if (opt.OnRefresh is not null)
+                    opt.Value = opt.OnRefresh.Invoke();
 
             if (!KeyboardManager.TryReadKey(out var key))
                 return;
