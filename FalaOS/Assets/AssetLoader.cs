@@ -76,6 +76,11 @@ namespace FalaOS.Assets
                 /// The "Settings -> Restart" item icon.
                 /// </summary>
                 public static Png Restart { get; internal set; }
+
+                /// <summary>
+                /// The "Memory Stick" item icon.
+                /// </summary>
+                public static Png MemoryStick { get; internal set; }
             }
 
             /// <summary>
@@ -188,6 +193,13 @@ namespace FalaOS.Assets
                 return false;
             }
 
+            if (!TryLoadResource(BasePaths.ItemIconsPath, "memory-stick.png", "FalaOS.Resources.Icons.Items.MemoryStick.png",
+                asm, out var memStickBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load Memory Stick icon");
+                return false;
+            }
+
             if (!TryLoadResource(BasePaths.CategoryIconsPath, "photo.png", "FalaOS.Resources.Icons.Categories.Photo.png",
                 asm, out var photoBytes))
             {
@@ -208,6 +220,7 @@ namespace FalaOS.Assets
             Icons.Items.SystemSettings = new(sysSettingsBytes);
             Icons.Items.PowerOff = new(powerOffBytes);
             Icons.Items.Restart = new(restartBytes);
+            Icons.Items.MemoryStick = new(memStickBytes);
 
             return true;
         }
