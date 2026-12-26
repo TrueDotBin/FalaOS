@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FalaOS.FileSystem;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -23,8 +24,11 @@ namespace FalaOS.Config
         /// <returns>Whether the configuration was loaded sucessfully.</returns>
         public static bool Load(string path)
         {
-            if (!File.Exists(path))
+            if (!FileSystemSetup.Success)
                 return true; // it'll just use the defaults anyway
+
+            if (!File.Exists(path))
+                return true; // again, it'll use the defaults
 
             try
             {
@@ -66,6 +70,9 @@ namespace FalaOS.Config
         /// <returns>Whether the configuration was saved sucessfully.</returns>
         public static bool Save(string path)
         {
+            if (!FileSystemSetup.Success)
+                return false;
+
             try
             {
                 var sb = new StringBuilder();

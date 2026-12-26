@@ -16,6 +16,11 @@ namespace FalaOS.FileSystem
     public static class FileSystemSetup
     {
         private static readonly Ext2FileSystemType Ext = new();
+        
+        /// <summary>
+        /// Whether the file system has been initalized successfully.
+        /// </summary>
+        public static bool Success { get; private set; }
 
         /// <summary>
         /// Registers the ext2 driver and mounts the first writable partition to <see cref="Mounts.Root"/>.
@@ -110,6 +115,7 @@ namespace FalaOS.FileSystem
                         "They can be overwritten by users, and if an asset file is not found, FalaOS loads the built-in asset from embedded resources and writes it to disk.\n\n" +
                         "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
 
+                Success = true;
                 return true;
             }
             catch (Exception ex)

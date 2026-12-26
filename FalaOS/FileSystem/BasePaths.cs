@@ -46,6 +46,18 @@ namespace FalaOS.FileSystem
             Path.Combine(Mounts.Root, "etc");
 
         /// <summary>
+        /// The directory where FalaOS stores user files.
+        /// </summary>
+        public static readonly string UserPath =
+            Path.Combine(Mounts.Root, "user");
+
+        /// <summary>
+        /// The directory where FalaOS stores the user's photos.
+        /// </summary>
+        public static readonly string PhotosPath =
+            Path.Combine(UserPath, "photos");
+
+        /// <summary>
         /// The file where FalaOS stores its user configuration.
         /// </summary>
         public static readonly string ConfigFilePath =
@@ -53,12 +65,17 @@ namespace FalaOS.FileSystem
 
         static BasePaths()
         {
+            if (!FileSystemSetup.Success)
+                return;
+
             Directory.CreateDirectory(AssetsPath);
             Directory.CreateDirectory(IconsPath);
             Directory.CreateDirectory(CategoryIconsPath);
             Directory.CreateDirectory(FontsPath);
             Directory.CreateDirectory(ItemIconsPath);
             Directory.CreateDirectory(EtcPath);
+            Directory.CreateDirectory(UserPath);
+            Directory.CreateDirectory(PhotosPath);
         }
     }
 }

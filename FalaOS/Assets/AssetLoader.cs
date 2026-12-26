@@ -104,7 +104,7 @@ namespace FalaOS.Assets
                 {
                     var loadResult = EmbeddedResourceLoader.TryLoadResource(embeddedPath, assembly, out bytes);
 
-                    if (loadResult)
+                    if (loadResult && FileSystemSetup.Success)
                     {
                         Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
                         File.WriteAllBytes(fullPath, bytes);
@@ -113,8 +113,14 @@ namespace FalaOS.Assets
                     return loadResult;
                 }
 
-                bytes = File.ReadAllBytes(fullPath);
-                return true;
+                if (FileSystemSetup.Success)
+                {
+                    bytes = File.ReadAllBytes(fullPath);
+                    return true;
+                }
+
+                bytes = [];
+                return false;
             }
             catch
             {
