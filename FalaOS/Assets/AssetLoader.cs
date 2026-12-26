@@ -45,6 +45,11 @@ namespace FalaOS.Assets
                 /// The "Settings" category icon.
                 /// </summary>
                 public static Png Settings { get; internal set; }
+
+                /// <summary>
+                /// The "Photo" category icon.
+                /// </summary>
+                public static Png Photo { get; internal set; }
             }
 
             /// <summary>
@@ -183,10 +188,18 @@ namespace FalaOS.Assets
                 return false;
             }
 
+            if (!TryLoadResource(BasePaths.CategoryIconsPath, "photo.png", "FalaOS.Resources.Icons.Categories.Photo.png",
+                asm, out var photoBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load photo category icon");
+                return false;
+            }
+
             Fonts.InterRegular = new(interRegBytes);
             Fonts.InterBold = new(interBoldBytes);
 
             Icons.Categories.Settings = new(settingsBytes);
+            Icons.Categories.Photo = new(photoBytes);
 
             Icons.LeftArrow = new(leftArrowBytes);
             Icons.RightArrow = new(rightArrowBytes);

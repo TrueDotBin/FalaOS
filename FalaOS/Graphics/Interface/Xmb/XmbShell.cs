@@ -61,7 +61,8 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                 new XmbItem("Power Off", AssetLoader.Icons.Items.PowerOff, () => PowerManager.Shutdown()),
                 new XmbItem("Restart", AssetLoader.Icons.Items.Restart, () => PowerManager.Reboot())
-            ])
+            ]),
+            new XmbCategory("Photo", AssetLoader.Icons.Categories.Photo)
         ];
 
         private static int _categoryIndex = 0;
