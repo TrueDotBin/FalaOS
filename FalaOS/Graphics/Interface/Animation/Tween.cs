@@ -7,7 +7,7 @@ namespace FalaOS.Graphics.Interface.Animation
     /// <summary>
     /// A smooth animation between two values.
     /// </summary>
-    public sealed class Tween(float from, float to, float duration = 0.5f, Func<float, float>? easing = null)
+    public sealed class Tween(float from, float to, float duration = 0.5f, Action<float>? onUpdate = null, Func<float, float>? easing = null)
     {
         private float _elapsed;
         private readonly Func<float, float> _easing = easing ?? Easing.EaseInOut;
@@ -26,6 +26,11 @@ namespace FalaOS.Graphics.Interface.Animation
         /// How long this animation lasts in seconds.
         /// </summary>
         public float Duration { get; } = duration;
+
+        /// <summary>
+        /// Called every update with the tween's current value.
+        /// </summary>
+        public Action<float>? OnUpdate { get; } = onUpdate;
 
         /// <summary>
         /// The tween's current value.
@@ -56,6 +61,12 @@ namespace FalaOS.Graphics.Interface.Animation
         /// Advances through the animation.
         /// </summary>
         public void Update()
-            => _elapsed += AnimationManager.DeltaTime;
+        {
+            if (Done)
+                return;
+
+            OnUpdate?.Invoke(Value);
+            _elapsed += AnimationManager.DeltaTime;
+        }
     }
 }

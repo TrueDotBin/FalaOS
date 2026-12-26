@@ -128,8 +128,8 @@ namespace FalaOS.Graphics.Interface.Xmb
             if (_itemSlide is not null)
                 TweenManager.Cancel(_itemSlide);
 
-            _categorySlide = TweenManager.Add(new(_categoryDisplayIndex, _categoryIndex, 0.15f, Easing.EaseOut));
-            _itemSlide = TweenManager.Add(new(_itemDisplayIndex, _itemIndex, 0.15f, Easing.EaseOut));
+            _categorySlide = TweenManager.Add(new(_categoryDisplayIndex, _categoryIndex, 0.15f, v => _categoryDisplayIndex = v, Easing.EaseOut));
+            _itemSlide = TweenManager.Add(new(_itemDisplayIndex, _itemIndex, 0.15f, v => _itemDisplayIndex = v, Easing.EaseOut));
         }
 
         private static void DrawOptionColumn()
@@ -176,22 +176,6 @@ namespace FalaOS.Graphics.Interface.Xmb
         private static void UpdateXmb()
         {
             WaveRenderer.Update();
-
-            if (_categorySlide is not null)
-            {
-                _categoryDisplayIndex = _categorySlide.Value;
-
-                if (_categorySlide.Done)
-                    _categorySlide = null;
-            }
-
-            if (_itemSlide is not null)
-            {
-                _itemDisplayIndex = _itemSlide.Value;
-
-                if (_itemSlide.Done)
-                    _itemSlide = null;
-            }
 
             if (!KeyboardManager.TryReadKey(out var key))
                 return;

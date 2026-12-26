@@ -78,7 +78,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             if (_slide is not null)
                 TweenManager.Cancel(_slide);
 
-            _slide = TweenManager.Add(new Tween(_displayIndex, _index, 0.12f, Easing.EaseOut));
+            _slide = TweenManager.Add(new Tween(_displayIndex, _index, 0.12f, v => _displayIndex = v, Easing.EaseOut));
         }
 
         /// <inheritdoc/>
@@ -92,14 +92,6 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             foreach (var opt in _options)
                 if (opt.OnRefresh is not null && opt.OnAdjust is null)
                     opt.Value = opt.OnRefresh.Invoke();
-
-            if (_slide is not null)
-            {
-                _displayIndex = _slide.Value;
-
-                if (_slide.Done)
-                    _slide = null;
-            }
 
             if (!KeyboardManager.TryReadKey(out var key))
                 return;
