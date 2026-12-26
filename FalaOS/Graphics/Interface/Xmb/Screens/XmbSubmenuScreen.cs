@@ -75,7 +75,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         
         private void UpdateTween()
         {
-            _slide = TweenManager.Add(new Tween(_displayIndex, _index, 0.12f));
+            _slide = TweenManager.Add(new Tween(_displayIndex, _index, 0.12f, Easing.EaseOut));
         }
 
         /// <inheritdoc/>
@@ -98,7 +98,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     _slide = null;
             }
 
-                        if (!KeyboardManager.TryReadKey(out var key))
+            if (!KeyboardManager.TryReadKey(out var key))
                 return;
 
             switch (key.Key)

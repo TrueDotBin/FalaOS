@@ -7,9 +7,10 @@ namespace FalaOS.Graphics.Interface.Animation
     /// <summary>
     /// A smooth animation between two values.
     /// </summary>
-    public sealed class Tween(float from, float to, float duration = 0.5f)
+    public sealed class Tween(float from, float to, float duration = 0.5f, Func<float, float>? easing = null)
     {
         private float _elapsed;
+        private readonly Func<float, float> _easing = easing ?? Easing.EaseInOut;
 
         /// <summary>
         /// The starting value.
@@ -41,7 +42,8 @@ namespace FalaOS.Graphics.Interface.Animation
                 if (t > 1)
                     t = 1;
 
-                return From + (To - from) * t;
+                var eased = _easing(t);
+                return From + (To - from) * eased;
             }
         }
 

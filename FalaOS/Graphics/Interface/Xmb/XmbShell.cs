@@ -122,8 +122,8 @@ namespace FalaOS.Graphics.Interface.Xmb
 
         private static void UpdateTween()
         {
-            _categorySlide = TweenManager.Add(new(_categoryDisplayIndex, _categoryIndex, 0.15f));
-            _itemSlide = TweenManager.Add(new(_itemDisplayIndex, _itemIndex, 0.15f));
+            _categorySlide = TweenManager.Add(new(_categoryDisplayIndex, _categoryIndex, 0.15f, Easing.EaseOut));
+            _itemSlide = TweenManager.Add(new(_itemDisplayIndex, _itemIndex, 0.15f, Easing.EaseOut));
         }
 
         private static void DrawOptionColumn()
