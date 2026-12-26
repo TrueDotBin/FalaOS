@@ -81,6 +81,16 @@ namespace FalaOS.Assets
                 /// The "Memory Stick" item icon.
                 /// </summary>
                 public static Png MemoryStick { get; internal set; }
+
+                /// <summary>
+                /// The "File" item icon.
+                /// </summary>
+                public static Png File { get; internal set; }
+
+                /// <summary>
+                /// The "Folder" item icon.
+                /// </summary>
+                public static Png Folder { get; internal set; }
             }
 
             /// <summary>
@@ -206,6 +216,20 @@ namespace FalaOS.Assets
                 return false;
             }
 
+            if (!TryLoadResource(BasePaths.ItemIconsPath, "file.png", "FalaOS.Resources.Icons.Items.File.png",
+                asm, out var fileBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load file icon");
+                return false;
+            }
+
+            if (!TryLoadResource(BasePaths.ItemIconsPath, "folder.png", "FalaOS.Resources.Icons.Items.Folder.png",
+                asm, out var folderBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load folder icon");
+                return false;
+            }
+
             if (!TryLoadResource(BasePaths.CategoryIconsPath, "photo.png", "FalaOS.Resources.Icons.Categories.Photo.png",
                 asm, out var photoBytes))
             {
@@ -227,6 +251,8 @@ namespace FalaOS.Assets
             Icons.Items.PowerOff = new(powerOffBytes);
             Icons.Items.Restart = new(restartBytes);
             Icons.Items.MemoryStick = new(memStickBytes);
+            Icons.Items.File = new(fileBytes);
+            Icons.Items.Folder = new(folderBytes);
 
             return true;
         }

@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using FalaOS.Assets;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -31,10 +32,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
 
             if (parent is not null)
             {
-                var backOpt = new Option("..", parent.CreationTime.ToString("dd/MM/yy"), () =>
+                var backOpt = new Option("..", null, () =>
                 {
-                    XmbShell.SwitchTo(new FileBrowserScreen(null, parent.FullName, onFile));
-                });
+                    XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, parent.FullName, onFile));
+                }, icon: AssetLoader.Icons.Items.Folder);
 
                 options.Add(backOpt);
             }
@@ -44,8 +45,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 var info = new DirectoryInfo(dir);
                 var opt = new Option(info.Name, info.CreationTime.ToString("dd/MM/yy"), () =>
                 {
-                    XmbShell.SwitchTo(new FileBrowserScreen(null, info.FullName, onFile));
-                });
+                    XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, info.FullName, onFile));
+                }, icon: AssetLoader.Icons.Items.Folder);
 
                 options.Add(opt);
             }
@@ -59,7 +60,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         onFile(info.FullName);
                     else
                         XmbDialogManager.Open($"No handler found for {info.Name}");
-                });
+                }, icon: AssetLoader.Icons.Items.File);
 
                 options.Add(opt);
             }
