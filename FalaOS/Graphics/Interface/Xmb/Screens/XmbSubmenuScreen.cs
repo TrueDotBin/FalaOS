@@ -141,7 +141,12 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             {
                 var selected = i == _index;
                 var option = _options[i];
-                var y = StartY + i * Gap;
+
+                var offset = i - _index;
+                var y = StartY + offset * Gap;
+
+                if (y < 0 || y > CanvasManager.DesignHeight)
+                    continue;
 
                 var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
                 CanvasManager.Text(option.Label, selected ? Theme.TextSelected : Theme.TextDim, X, y, font, FontSize);
