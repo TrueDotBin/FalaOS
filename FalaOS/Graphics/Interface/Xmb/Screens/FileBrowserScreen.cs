@@ -21,7 +21,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         public FileBrowserScreen(Image? icon, string path, Action<string>? onFile, params string[] filters) :
             base(icon, GenerateOptionsFromDirEntry(path, onFile, filters))
         {
-            OnFile = OnFile;
+            OnFile = onFile;
             _filters = filters;
         }
 
@@ -41,7 +41,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             {
                 var backOpt = new Option("..", null, () =>
                 {
-                    XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, parent.FullName, onFile));
+                    XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, parent.FullName, onFile, filters));
                 }, icon: AssetLoader.Icons.Items.Folder);
 
                 options.Add(backOpt);
@@ -52,7 +52,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 var info = new DirectoryInfo(dir);
                 var opt = new Option(info.Name, info.CreationTime.ToString("dd/MM/yy"), () =>
                 {
-                    XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, info.FullName, onFile));
+                    XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, info.FullName, onFile, filters));
                 }, icon: AssetLoader.Icons.Items.Folder);
 
                 options.Add(opt);

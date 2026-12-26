@@ -69,7 +69,12 @@ namespace FalaOS.Graphics.Interface.Xmb
             [
                 new XmbItem("Memory Stick", AssetLoader.Icons.Items.MemoryStick, () =>
                 {
-                    var browser = new FileBrowserScreen(AssetLoader.Icons.Items.MemoryStick, BasePaths.PhotosPath, null, "bmp", "png");
+                    var browser = new FileBrowserScreen(AssetLoader.Icons.Items.MemoryStick, BasePaths.PhotosPath, (p) =>
+                    {
+                        var viewer = new PhotoViewerScreen(p);
+                        SwitchTo(viewer);
+                    }, ".bmp", ".png");
+
                     SwitchTo(browser);
                 })
             ])

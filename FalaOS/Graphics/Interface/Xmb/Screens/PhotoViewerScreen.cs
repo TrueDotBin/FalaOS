@@ -1,0 +1,78 @@
+﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace FalaOS.Graphics.Interface.Xmb.Screens
+{
+    /// <summary>
+    /// Displays an image.
+    /// </summary>
+    public sealed class PhotoViewerScreen(string path) : IXmbScreen
+    {
+        private Image? _image = Load(path);
+  
+        private static Image? Load(string path)
+        {
+            try
+            {
+                var ext = Path.GetExtension(path);
+
+                if (ext.EndsWith("bmp"))
+                    return new Bitmap(path);
+
+                if (ext.EndsWith("png"))
+                    return new Png(path);
+
+                XmbDialogManager.Open("The data is unsupported.");
+                XmbShell.Exit();
+
+                return null;
+            }
+            catch (Exception ex)
+            {
+                XmbDialogManager.Open(ex.Message);
+                XmbShell.Exit();
+
+                return null;
+            }
+        }
+
+        /// <inheritdoc/>
+        public void Update()
+        {
+            WaveRenderer.Update();
+
+            if (!KeyboardManager.TryReadKey(out var key))
+                return;
+
+            switch (key.Key)
+            {
+                case Key.Escape:
+                    XmbShell.Exit();
+                    break;
+            }
+        }
+
+        /// <inheritdoc/>
+        public void Render()
+        {
+            if (_image is null)
+                return;
+
+            var imgW = _image.Width;
+            var imgH = _image.Height;
+            var scale = Math.Min(
+                CanvasManager.DesignWidth / (float)imgW,
+                CanvasManager.DesignHeight / (float)imgH);
+
+            var drawW = (int)(imgW * scale);
+            var drawH = (int)(imgH * scale);
+            var drawX = (CanvasManager.DesignWidth - drawW) / 2;
+            var drawY = (CanvasManager.DesignHeight - drawH) / 2;
+
+            CanvasManager.Image(_image, drawX, drawY, drawW, drawH);
+        }
+    }
+}
