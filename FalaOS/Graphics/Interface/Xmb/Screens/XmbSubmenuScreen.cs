@@ -21,7 +21,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// A single option row in a submenu.
         /// </summary>
         public sealed class Option(string label, string? value = null, Action? activated = null,
-            Func<bool, string?>? onAdjust = null, Func<string>? onRefresh = null)
+            Func<bool, string?>? onAdjust = null, Func<string>? onRefresh = null, Image? icon = null)
         {
             /// <summary>
             /// The row label (left side).
@@ -47,6 +47,11 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             /// The function that is called whenever this option reports that its value is dynamic.
             /// </summary>
             public Func<string>? OnRefresh { get; } = onRefresh;
+
+            /// <summary>
+            /// The icon drawn to the left of the label.
+            /// </summary>
+            public Image? Icon { get; } = icon;
         }
 
         /// <summary>
@@ -162,6 +167,9 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             const int ArrowSize = 12;
             const int LineMargin = 2;
             const int OptionWidth = CanvasManager.DesignWidth - X - Margin;
+            const int IconSize = 14;
+            const int IconGap = 4;
+            const int TextX = X + IconSize + IconGap;
 
             for (int i = 0; i < _options.Count; i++)
             {
@@ -174,8 +182,12 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 if (y < 0 || y > CanvasManager.DesignHeight)
                     continue;
 
+                var textX = option.Icon is not null ? TextX : X;
+                if (option.Icon is not null)
+                    CanvasManager.Image(option.Icon, X, y + (FontSize - IconSize) / 2, IconSize, IconSize);
+
                 var font = selected ? AssetLoader.Fonts.InterBold : AssetLoader.Fonts.InterRegular;
-                CanvasManager.Text(option.Label, selected ? Theme.TextSelected : Theme.TextDim, X, y, font, FontSize);
+                CanvasManager.Text(option.Label, selected ? Theme.TextSelected : Theme.TextDim, textX, y, font, FontSize);
 
                 if (option.Value is not null)
                 {
