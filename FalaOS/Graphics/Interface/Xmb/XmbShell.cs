@@ -67,7 +67,11 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             new XmbCategory("Photo", AssetLoader.Icons.Categories.Photo,
             [
-                new XmbItem("Memory Stick", AssetLoader.Icons.Items.MemoryStick, () => XmbDialogManager.Open("Not implemented yet"))
+                new XmbItem("Memory Stick", AssetLoader.Icons.Items.MemoryStick, () =>
+                {
+                    var browser = new FileBrowserScreen(null, BasePaths.PhotosPath, null);
+                    SwitchTo(browser);
+                })
             ])
         ];
 

@@ -9,14 +9,13 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
-using static FalaOS.Assets.AssetLoader.Icons;
 
 namespace FalaOS.Graphics.Interface.Xmb.Screens
 {
     /// <summary>
     /// A generic XMB submenu screen.
     /// </summary>
-    public sealed class XmbSubmenuScreen(Image? icon, List<XmbSubmenuScreen.Option> options) : IXmbScreen
+    public class XmbSubmenuScreen(Image? icon, List<XmbSubmenuScreen.Option> options) : IXmbScreen
     {
         /// <summary>
         /// A single option row in a submenu.
@@ -134,6 +133,14 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         var newValue = option.OnAdjust?.Invoke(true);
                         if (newValue is not null)
                             option.Value = newValue;
+
+                        break;
+                    }
+
+                case Key.Enter or Key.Spacebar:
+                    {
+                        var option = _options[_index];
+                        option.Activated?.Invoke();
 
                         break;
                     }
