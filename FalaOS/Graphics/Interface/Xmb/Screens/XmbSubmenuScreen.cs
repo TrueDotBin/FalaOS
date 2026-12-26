@@ -77,7 +77,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             WaveRenderer.Update();
 
             foreach (var opt in _options)
-                if (opt.OnRefresh is not null)
+                if (opt.OnRefresh is not null && opt.OnAdjust is null)
                     opt.Value = opt.OnRefresh.Invoke();
 
             if (!KeyboardManager.TryReadKey(out var key))
