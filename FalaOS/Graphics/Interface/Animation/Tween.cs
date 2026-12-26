@@ -41,7 +41,7 @@ namespace FalaOS.Graphics.Interface.Animation
                 if (t > 1)
                     t = 1;
 
-                return (From + (To - from)) * t;
+                return From + (To - from) * t;
             }
         }
 
