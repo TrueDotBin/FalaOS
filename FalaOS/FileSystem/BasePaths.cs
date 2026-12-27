@@ -40,6 +40,12 @@ namespace FalaOS.FileSystem
             Path.Combine(AssetsPath, "fonts");
 
         /// <summary>
+        /// The directory where FalaOS stores its audio.
+        /// </summary>
+        public static readonly string AudioPath =
+            Path.Combine(AssetsPath, "audio");
+
+        /// <summary>
         /// The directory where FalaOS stores its configuration.
         /// </summary>
         public static readonly string EtcPath =
@@ -76,6 +82,7 @@ namespace FalaOS.FileSystem
             Directory.CreateDirectory(EtcPath);
             Directory.CreateDirectory(UserPath);
             Directory.CreateDirectory(PhotosPath);
+            Directory.CreateDirectory(AudioPath);
         }
     }
 }

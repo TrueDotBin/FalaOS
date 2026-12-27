@@ -104,6 +104,17 @@ namespace FalaOS.Assets
             public static Png RightArrow { get; internal set; }
         }
 
+        /// <summary>
+        /// Sounds used by the interface.
+        /// </summary>
+        public static class Audio
+        {
+            /// <summary>
+            /// The sound that plays when the user makes a selection.
+            /// </summary>
+            public static byte[] Select { get; internal set; }
+        }
+
         private static bool TryLoadResource(string basePath, string path, string embeddedPath, Assembly assembly, out byte[] bytes)
         {
             try
@@ -237,6 +248,13 @@ namespace FalaOS.Assets
                 return false;
             }
 
+            if (!TryLoadResource(BasePaths.AudioPath, "select.wav", "FalaOS.Resources.Audio.Select.wav",
+                asm, out var selectBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load selection sound");
+                return false;
+            }
+
             Fonts.InterRegular = new(interRegBytes);
             Fonts.InterBold = new(interBoldBytes);
 
@@ -253,6 +271,8 @@ namespace FalaOS.Assets
             Icons.Items.MemoryStick = new(memStickBytes);
             Icons.Items.File = new(fileBytes);
             Icons.Items.Folder = new(folderBytes);
+
+            Audio.Select = selectBytes;
 
             return true;
         }
