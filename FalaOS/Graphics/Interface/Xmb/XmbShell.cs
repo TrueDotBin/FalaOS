@@ -146,7 +146,7 @@ namespace FalaOS.Graphics.Interface.Xmb
         {
             const int X = 25;
             const int StartY = 110;
-            const int StepY = 24;
+            const int StepY = 26;
             const int IconSize = 24;
             const int LabelMargin = 10;
             const int FontSize = 14;
