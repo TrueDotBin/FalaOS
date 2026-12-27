@@ -31,12 +31,9 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// <summary>
         /// Updates this dialog.
         /// </summary>
-        public void Update()
+        public void Update(InputAction action)
         {
             if (!_isOpen)
-                return;
-
-            if (!InputRouter.TryPoll(out var action))
                 return;
 
             switch (action)

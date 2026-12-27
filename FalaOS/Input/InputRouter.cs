@@ -1,6 +1,7 @@
 ﻿using Cosmos.Kernel.System.Input;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FalaOS.Input
@@ -21,16 +22,16 @@ namespace FalaOS.Input
         /// <summary>
         /// Polls one key and maps it to an action, or false if unmapped.
         /// </summary>
-        public static bool TryPoll(out InputAction? action)
+        public static bool TryPoll(out InputAction action)
         {
             if (!KeyboardManager.TryReadKey(out var key))
             {
-                action = null;
+                action = InputAction.Failed;
                 return false;
             }
 
             var result = _map.TryGetValue(key.Key, out var a);
-            action = result ? a : null;
+            action = result ? a : InputAction.Failed;
 
             return result;
         }

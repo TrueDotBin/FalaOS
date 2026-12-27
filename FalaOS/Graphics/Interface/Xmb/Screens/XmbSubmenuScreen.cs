@@ -90,16 +90,13 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         public void Open() { _index = 0; }
 
         /// <inheritdoc/>
-        public void Update()
+        public void Update(InputAction action)
         {
             WaveRenderer.Update();
 
             foreach (var opt in _options)
                 if (opt.OnRefresh is not null && opt.OnAdjust is null)
                     opt.Value = opt.OnRefresh.Invoke();
-
-            if (!InputRouter.TryPoll(out var action))
-                return;
 
             switch (action)
             {

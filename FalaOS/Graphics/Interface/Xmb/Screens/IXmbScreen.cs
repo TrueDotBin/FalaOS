@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FalaOS.Input;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
@@ -18,7 +19,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// <summary>
         /// Updates this screen.
         /// </summary>
-        public void Update() { }
+        public void Update(InputAction action) { }
 
         /// <summary>
         /// Renders this screen onto the display.

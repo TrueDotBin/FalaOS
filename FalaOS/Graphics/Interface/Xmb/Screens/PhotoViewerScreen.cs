@@ -41,13 +41,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         }
 
         /// <inheritdoc/>
-        public void Update()
+        public void Update(InputAction action)
         {
-            WaveRenderer.Update();
-
-            if (!InputRouter.TryPoll(out var action))
-                return;
-
             switch (action)
             {
                 case InputAction.Back:

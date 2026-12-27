@@ -27,6 +27,11 @@ namespace FalaOS.Input
         /// <summary>
         /// The user is showing the control panel.
         /// </summary>
-        Menu
+        Menu,
+
+        /// <summary>
+        /// The <see cref="InputRouter.TryPoll(out InputAction)"/> method failed.
+        /// </summary>
+        Failed
     }
 }

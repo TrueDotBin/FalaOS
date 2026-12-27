@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FalaOS.Input;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -27,11 +28,11 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// <summary>
         /// Calls <see cref="XmbDialog.Update"/> on every dialog.
         /// </summary>
-        public static void Update()
+        public static void Update(InputAction action)
         {
             foreach (var dialog in _dialogs.ToList())
             {
-                dialog.Update();
+                dialog.Update(action);
 
                 if (dialog.IsClosing)
                     _dialogs.Remove(dialog);

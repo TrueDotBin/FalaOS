@@ -183,12 +183,9 @@ namespace FalaOS.Graphics.Interface.Xmb
             }
         }
 
-        private static void UpdateXmb()
+        private static void UpdateXmb(InputAction action)
         {
             WaveRenderer.Update();
-
-            if (!InputRouter.TryPoll(out var action))
-                return;
 
             switch (action)
             {
@@ -286,17 +283,18 @@ namespace FalaOS.Graphics.Interface.Xmb
         {
             AnimationManager.Update();
             TweenManager.Update();
+            WaveRenderer.Update();
+
+            if (!InputRouter.TryPoll(out var action))
+                return;
 
             if (!XmbDialogManager.IsAnyDialogOpen)
                 if (_currentScreen is null)
-                    UpdateXmb();
+                    UpdateXmb(action);
                 else
-                    _currentScreen.Update();
+                    _currentScreen.Update(action);
             else
-            {
-                WaveRenderer.Update();
-                XmbDialogManager.Update();
-            }
+                XmbDialogManager.Update(action);
         }
 
         /// <summary>
