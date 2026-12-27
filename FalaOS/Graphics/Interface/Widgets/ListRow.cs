@@ -1,12 +1,12 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using FalaOS.Assets;
 using FalaOS.Graphics.Interface.Widgets.Models;
+using FalaOS.Input;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
-using static FalaOS.Graphics.Interface.Xmb.Screens.XmbSubmenuScreen;
 
 namespace FalaOS.Graphics.Interface.Widgets
 {
@@ -50,34 +50,63 @@ namespace FalaOS.Graphics.Interface.Widgets
         /// </summary>
         public int Alpha { get; set; } = 255;
 
+        /// <summary>
+        /// The row's optional <b>dynamic</b> value.
+        /// </summary>
+        public Func<string?>? OnRefresh { get; set; }
+
+        /// <summary>
+        /// The row's optional adjust callback.
+        /// </summary>
+        public Func<bool, string?>? OnAdjust { get; set; }
+
+        /// <summary>
+        /// Called when the user confirms the row.
+        /// </summary>
+        public Action? Activated { get; set; }
+
         /// <inheritdoc/>
         public override void Render()
         {
+            const int ArrowSize = 12;
+            const int ArrowOffset = 18;
             const int IconGap = 4;
             const int IconSize = 14;
             const int LineMargin = 2;
-            const int TextOffset = IconSize + IconGap;
 
-            var textX = Icon is not null ? X + TextOffset : X;
             var settings = Selected ? SelectedTextSettings : TextSettings;
+            var color = Color.FromArgb(Alpha, settings.Color);
+            var centerY = Y + Height / 2;
 
-            CanvasManager.Text(Label, Color.FromArgb(Alpha, settings.Color), textX, Y, settings.Font, settings.FontSize);
+            var textX = Icon is not null ? X + IconSize + IconGap : X;
+            var textRect = new Rectangle(textX, Y, Width - (textX - X), Height);
+
+            CanvasManager.TextAligned(Label, color, textRect,
+                HorizontalAlignment.Left, VerticalAlignment.Center,
+                settings.Font, settings.FontSize);
 
             if (Icon is not null)
-                CanvasManager.Image(Icon, X, Y + (settings.FontSize - IconSize) / 2, IconSize, IconSize, (byte)Alpha);
+            {
+                var iconY = centerY - IconSize / 2;
+                CanvasManager.Image(Icon, X, iconY, IconSize, IconSize, (byte)Alpha);
+            }
 
             if (Value is not null)
             {
-                var rect = new Rectangle(X, Y, Width, Height);
+                var valueRect = new Rectangle(X, Y, Width, Height);
 
-                CanvasManager.TextAligned(Value, Color.FromArgb(Alpha, settings.Color), rect,
-                    HorizontalAlignment.Right, VerticalAlignment.Center, settings.Font, settings.FontSize);
+                CanvasManager.TextAligned(Value, color, valueRect,
+                    HorizontalAlignment.Right, VerticalAlignment.Center,
+                    settings.Font, settings.FontSize);
             }
 
             if (Selected)
             {
-                var lineY = Y + settings.FontSize + LineMargin;
+                var lineY = centerY + settings.FontSize / 2 + LineMargin;
                 CanvasManager.Line(Theme.TextSelected, X, lineY, X + Width, lineY);
+
+                var arrowY = centerY - ArrowSize / 2;
+                CanvasManager.Image(AssetLoader.Icons.RightArrow, X - ArrowOffset, arrowY, ArrowSize, ArrowSize);
             }
         }
     }

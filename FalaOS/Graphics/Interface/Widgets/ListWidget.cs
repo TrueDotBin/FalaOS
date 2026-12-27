@@ -12,17 +12,15 @@ namespace FalaOS.Graphics.Interface.Widgets
     /// </summary>
     public sealed class ListWidget : Widget
     {
-        /// <summary>
-        /// Fired when the user selects an item.
-        /// </summary>
-        public event Action<int>? OnActivated;
-
         private List<ListRow> _items = [];
         private int _index;
         private float _displayIndex;
         private Tween? _slide;
 
-        private const int ItemHeight = 15;
+        /// <summary>
+        /// The height of each item.
+        /// </summary>
+        public int ItemHeight { get; set; } = 24;
 
         private void UpdateTween()
         {
@@ -37,6 +35,7 @@ namespace FalaOS.Graphics.Interface.Widgets
         /// </summary>
         public void Add(ListRow item)
         {
+
             _items.Add(item);
             Height = _items.Count * ItemHeight;
         }
@@ -46,6 +45,10 @@ namespace FalaOS.Graphics.Interface.Widgets
         {
             if (_items.Count == 0)
                 return;
+
+            foreach (var item in _items)
+                if (item.OnRefresh is not null && item.OnAdjust is null)
+                    item.Value = item.OnRefresh.Invoke();
 
             switch (action)
             {
@@ -71,8 +74,36 @@ namespace FalaOS.Graphics.Interface.Widgets
 
                     break;
 
+                case InputAction.Left:
+                    {
+                        var item = _items[_index];
+
+                        var val = item.OnAdjust?.Invoke(false);
+                        if (val is not null)
+                        {
+                            item.Value = val;
+                            XmbAudio.PlaySelectSound();
+                        }
+
+                        break;
+                    }
+
+                case InputAction.Right:
+                    {
+                        var item = _items[_index];
+
+                        var val = item.OnAdjust?.Invoke(true);
+                        if (val is not null)
+                        {
+                            item.Value = val;
+                            XmbAudio.PlaySelectSound();
+                        }
+
+                        break;
+                    }
+
                 case InputAction.Confirm:
-                    OnActivated?.Invoke(_index);
+                    _items[_index].Activated?.Invoke();
                     break;
             }
         }
