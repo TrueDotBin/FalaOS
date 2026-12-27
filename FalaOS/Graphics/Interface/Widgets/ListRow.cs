@@ -106,7 +106,7 @@ namespace FalaOS.Graphics.Interface.Widgets
                 CanvasManager.Line(Theme.TextSelected, X, lineY, X + Width, lineY);
 
                 var arrowY = centerY - ArrowSize / 2;
-                CanvasManager.Image(AssetLoader.Icons.RightArrow, X - ArrowOffset, arrowY, ArrowSize, ArrowSize);
+                CanvasManager.Image(AssetLoader.Icons.LeftArrow, X - ArrowOffset, arrowY, ArrowSize, ArrowSize);
             }
         }
     }

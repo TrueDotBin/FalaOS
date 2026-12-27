@@ -35,7 +35,6 @@ namespace FalaOS.Graphics.Interface.Widgets
         /// </summary>
         public void Add(ListRow item)
         {
-
             _items.Add(item);
             Height = _items.Count * ItemHeight;
         }
