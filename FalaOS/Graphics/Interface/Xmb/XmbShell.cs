@@ -3,7 +3,6 @@ using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
 using FalaOS.Config;
 using FalaOS.FileSystem;
-using FalaOS.Graphics.Animation;
 using FalaOS.Graphics.Interface.Animation;
 using FalaOS.Graphics.Interface.Xmb.Screens;
 using FalaOS.Input;
@@ -319,7 +318,10 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// </summary>
         /// <param name="screen">The screen to switch to.</param>
         public static void SwitchTo(IXmbScreen screen)
-            => _currentScreen = screen;
+        {
+            _currentScreen = screen;
+            screen.Open();
+        }
 
         /// <summary>
         /// Closes the current <see cref="IXmbScreen"/> and goes back to XMB.

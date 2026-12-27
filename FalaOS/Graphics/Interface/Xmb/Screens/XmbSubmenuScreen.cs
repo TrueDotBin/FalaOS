@@ -2,7 +2,6 @@
 using Cosmos.Kernel.System.Graphics.Fonts;
 using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
-using FalaOS.Graphics.Animation;
 using FalaOS.Graphics.Interface.Animation;
 using FalaOS.Input;
 using System;

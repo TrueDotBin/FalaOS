@@ -1,7 +1,6 @@
-﻿using FalaOS.Graphics.Interface.Animation;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
-namespace FalaOS.Graphics.Animation
+namespace FalaOS.Graphics.Interface.Animation
 {
     /// <summary>
     /// Owns and updates all active tweens.

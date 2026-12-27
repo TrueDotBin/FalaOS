@@ -23,11 +23,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         public virtual void Exit() { }
 
         /// <inheritdoc/>
-        public virtual void Update()
+        public virtual void Update(InputAction action)
         {
-            if (!InputRouter.TryPoll(out var action))
-                return;
-
             foreach (var w in Widgets)
                 if (w.Enabled)
                     w.Update(action);
