@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace FalaOS.Graphics.Interface.Widget
+namespace FalaOS.Graphics.Interface.Widgets
 {
     /// <summary>
     /// A widget that is placed on an <see cref="IXmbScreen"/> that supports them.
