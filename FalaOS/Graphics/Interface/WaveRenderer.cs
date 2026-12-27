@@ -27,6 +27,8 @@ namespace FalaOS.Graphics.Interface
         private static readonly Stopwatch _clock = Stopwatch.StartNew();
         private static float _time;
 
+        private static int[] _crestBuffer = [];
+
         /// <summary>
         /// Advances the wave clock.
         /// </summary>
@@ -44,21 +46,49 @@ namespace FalaOS.Graphics.Interface
             DrawBand(Theme.Wave, FrontBaseY, FrontAmp, FrontFreq, _time * FrontSpeed);
         }
 
-        /// <summary>
-        /// Fills a single sine band from its crest down to the bottom of the
-        /// design-space screen.
-        /// </summary>
         private static void DrawBand(Color color, float baseY, float amp, float freq, float phase)
         {
             var canvas = CanvasManager.Canvas;
+            var screenW = canvas!.Width;
+            var screenH = canvas!.Height;
 
-            for (int x = 0; x < canvas!.Width; x++)
+            if (_crestBuffer.Length != screenW)
+                _crestBuffer = new int[screenW];
+
+            for (int px = 0; px < screenW; px++)
             {
-                var designX = CanvasManager.DesignX(x);
-                var y = baseY + amp * MathF.Sin(freq * designX + phase);
-                var iy = CanvasManager.Y((int)y);
-                
-                canvas!.DrawFilledRectangle(color, x, iy, 1, canvas!.Height);
+                var designX = CanvasManager.DesignX(px);
+                var y = (int)(baseY + amp * MathF.Sin(freq * designX + phase));
+
+                _crestBuffer[px] = CanvasManager.Y(y);
+            }
+
+            var minY = _crestBuffer[0];
+            for (int i = 0; i < _crestBuffer.Length; i++)
+            {
+                if (minY > _crestBuffer[i])
+                    minY = _crestBuffer[i];
+            }
+
+            for (int py = minY; py < screenH - 1; py++)
+            {
+                var runStart = -1;
+
+                for (int px = 0; px < screenW - 1; px++)
+                {
+                    var filled = py >= _crestBuffer[px];
+
+                    if (filled && runStart < 0)
+                        runStart = px;
+                    else if (!filled && runStart >= 0)
+                    {
+                        canvas.DrawFilledRectangle(color, runStart, py, px - runStart, 1);
+                        runStart = -1;
+                    }
+                }
+
+                if (runStart >= 0)
+                    canvas.DrawFilledRectangle(color, runStart, py, screenW - runStart, 1);
             }
         }
     }
