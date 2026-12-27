@@ -34,12 +34,12 @@ namespace FalaOS.Graphics.Interface.Widgets
         /// <summary>
         /// Whether this widget should be rendered.
         /// </summary>
-        public bool Visible { get; set; } = false;
+        public bool Visible { get; set; } = true;
 
         /// <summary>
         /// Whether this widget should be updated.
         /// </summary>
-        public bool Enabled { get; set; } = false;
+        public bool Enabled { get; set; } = true;
 
         /// <summary>
         /// Use this for handling input logic.
