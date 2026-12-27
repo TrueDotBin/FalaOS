@@ -2,6 +2,7 @@
 using Cosmos.Kernel.System.FileSystem;
 using Cosmos.Kernel.System.FileSystem.Ext2;
 using Cosmos.Kernel.System.Storage;
+using FalaOS.Config;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -98,9 +99,18 @@ namespace FalaOS.FileSystem
 
             Success = true;
 
+            if (!SystemState.Load(BasePaths.StateFilePath))
+            {
+                Logger.Global.Log(LogLevel.Error, "State load failed");
+                return true;
+            }
+
             // create some default files just because
             try
             {
+                if (SystemState.HasCreatedDefaultFiles)
+                    return true;
+
                 var welcomeFilePath = Path.Combine(Mounts.Root, "welcome.txt");
                 var assetNoteFilePath = Path.Combine(BasePaths.AssetsPath, "note.txt");
 
@@ -117,6 +127,7 @@ namespace FalaOS.FileSystem
                         "They can be overwritten by users, and if an asset file is not found, FalaOS loads the built-in asset from embedded resources and writes it to disk.\n\n" +
                         "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
 
+                SystemState.HasCreatedDefaultFiles = true;
                 return true;
             }
             catch (Exception ex)

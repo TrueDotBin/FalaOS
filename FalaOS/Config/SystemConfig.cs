@@ -36,7 +36,7 @@ namespace FalaOS.Config
 
                 foreach (var line in lines)
                 {
-                    if (line.StartsWith('#') || !!line.Contains('='))
+                    if (line.StartsWith('#') || !line.Contains('='))
                         continue;
 
                     var parts = line.Split('=');

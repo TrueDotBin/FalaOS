@@ -69,6 +69,13 @@ namespace FalaOS.FileSystem
         public static readonly string ConfigFilePath =
             Path.Combine(EtcPath, "config.cfg");
 
+
+        /// <summary>
+        /// The file where FalaOS stores its system state.
+        /// </summary>
+        public static readonly string StateFilePath =
+            Path.Combine(EtcPath, "_state");
+
         static BasePaths()
         {
             if (!FileSystemSetup.Success)

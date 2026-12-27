@@ -51,6 +51,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                         new XmbSubmenuScreen.Option("Mounted At", Mounts.Root),
                         new XmbSubmenuScreen.Option("Mount Count", VfsManager.Mounts.Count.ToString()),
                         new XmbSubmenuScreen.Option("Resolution", $"{canvas.Width}x{canvas.Height}"),
+                        new XmbSubmenuScreen.Option("Boot Count", SystemState.BootCount.ToString()),
                         new XmbSubmenuScreen.Option("Uptime", onRefresh: () =>
                         {
                             var uptime = FalaInformation.Uptime;

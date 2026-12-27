@@ -32,13 +32,15 @@ namespace FalaOS
                 return;
             }
 
-            if (!SystemConfig.Load(BasePaths.EtcPath))
+            if (!SystemConfig.Load(BasePaths.ConfigFilePath))
             {
                 Logger.Global.Log(LogLevel.Error, "Config load failed");
 
                 Stop();
                 return;
             }
+
+            SystemState.BootCount++;
 
             var canvas = Canvas.GetFullScreen();
             CanvasManager.Initialize(canvas);
@@ -54,7 +56,10 @@ namespace FalaOS
         protected override void AfterRun()
         {
             if (!SystemConfig.Save(BasePaths.ConfigFilePath))
-                Logger.Global.Log(LogLevel.Error, "Failed to save config file");
+                Logger.Global.Log(LogLevel.Error, "Failed to save config to file");
+
+            if (!SystemState.Save(BasePaths.StateFilePath))
+                Logger.Global.Log(LogLevel.Error, "Failed to save state to file");
         }
     }
 }

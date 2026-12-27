@@ -16,6 +16,9 @@ namespace FalaOS.Power
 
             if (!SystemConfig.Save(BasePaths.ConfigFilePath))
                 Logger.Global.Log(LogLevel.Error, "Failed to save configuration to file");
+
+            if (!SystemState.Save(BasePaths.StateFilePath))
+                Logger.Global.Log(LogLevel.Error, "Failed to save state to file");
         }
 
         /// <summary>
