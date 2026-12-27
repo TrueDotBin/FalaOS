@@ -68,6 +68,20 @@ namespace FalaOS.FileSystem
                     Logger.Global.Log(LogLevel.Error, "Failed to create partition");
                     return false;
                 }
+
+                if (partition is null)
+                    return false;
+
+                var formatOpts = new Ext2FormatOptions()
+                {
+                    VolumeLabel = "FalaOS"
+                };
+
+                if (!VfsManager.TryFormat("ext", partition, formatOpts))
+                {
+                    Logger.Global.Log(LogLevel.Error, "Failed to format root partition");
+                    return false;
+                }
             }
             else
             {
@@ -77,17 +91,6 @@ namespace FalaOS.FileSystem
             if (partition is null)
             {
                 Logger.Global.Log(LogLevel.Error, "Root partition not found");
-                return false;
-            }
-
-            var formatOpts = new Ext2FormatOptions()
-            {
-                VolumeLabel = "FalaOS"
-            };
-
-            if (!VfsManager.TryFormat("ext", partition, formatOpts))
-            {
-                Logger.Global.Log(LogLevel.Error, "Failed to format root partition");
                 return false;
             }
 
@@ -130,6 +133,8 @@ namespace FalaOS.FileSystem
                         "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
 
                 SystemState.HasCreatedDefaultFiles = true;
+                SystemState.Save(BasePaths.StateFilePath);
+
                 return true;
             }
             catch (Exception ex)
