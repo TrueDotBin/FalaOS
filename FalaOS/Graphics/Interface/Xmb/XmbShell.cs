@@ -263,7 +263,7 @@ namespace FalaOS.Graphics.Interface.Xmb
             CanvasManager.TextAligned
             (
                 "Left/Right - Change category selection | Up/Down - Change item selection | " +
-                "Enter - Open",
+                "Enter - Open | Esc - Close current screen",
                 Color.FromArgb(128, Color.White),
                 CanvasManager.DesignBounds,
                 HorizontalAlignment.Left,
@@ -286,7 +286,12 @@ namespace FalaOS.Graphics.Interface.Xmb
             WaveRenderer.Update();
 
             if (!InputRouter.TryPoll(out var action))
+            {
+                UpdateXmb(InputAction.None);
+                _currentScreen?.Update(InputAction.None);
+
                 return;
+            }
 
             if (!XmbDialogManager.IsAnyDialogOpen)
                 if (_currentScreen is null)

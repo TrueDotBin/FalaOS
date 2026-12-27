@@ -30,8 +30,8 @@ namespace FalaOS.Input
         Menu,
 
         /// <summary>
-        /// The <see cref="InputRouter.TryPoll(out InputAction)"/> method failed.
+        /// No action was pressed on the current frame.
         /// </summary>
-        Failed
+        None
     }
 }

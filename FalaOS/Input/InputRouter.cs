@@ -26,12 +26,12 @@ namespace FalaOS.Input
         {
             if (!KeyboardManager.TryReadKey(out var key))
             {
-                action = InputAction.Failed;
+                action = InputAction.None;
                 return false;
             }
 
             var result = _map.TryGetValue(key.Key, out var a);
-            action = result ? a : InputAction.Failed;
+            action = result ? a : InputAction.None;
 
             return result;
         }
