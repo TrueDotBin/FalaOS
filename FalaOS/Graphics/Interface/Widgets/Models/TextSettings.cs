@@ -23,15 +23,5 @@ namespace FalaOS.Graphics.Interface.Widgets.Models
         /// The color of this text.
         /// </summary>
         public Color Color { get; set; } = Theme.TextSelected;
-
-        /// <summary>
-        /// The horizontal alignment of this text.
-        /// </summary>
-        public HorizontalAlignment HAlign { get; set; } = HorizontalAlignment.Center;
-
-        /// <summary>
-        /// The vertical alignment of this text.
-        /// </summary>
-        public VerticalAlignment VAlign { get; set; } = VerticalAlignment.Center;
     }
 }
