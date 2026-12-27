@@ -99,15 +99,17 @@ namespace FalaOS.FileSystem
 
             Success = true;
 
-            if (!SystemState.Load(BasePaths.StateFilePath))
-            {
-                Logger.Global.Log(LogLevel.Error, "State load failed");
-                return true;
-            }
-
             // create some default files just because
             try
             {
+                BasePaths.EnsureDirectories();
+
+                if (!SystemState.Load(BasePaths.StateFilePath))
+                {
+                    Logger.Global.Log(LogLevel.Error, "State load failed");
+                    return true;
+                }
+
                 if (SystemState.HasCreatedDefaultFiles)
                     return true;
 

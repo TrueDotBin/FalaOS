@@ -41,16 +41,15 @@ namespace FalaOS.Config
 
                 foreach (var line in lines)
                 {
-                    if (line.StartsWith('#') || !line.Contains('='))
+                    if (line.StartsWith('#'))
                         continue;
 
-                    var parts = line.Split('=');
-
-                    if (parts.Length < 2)
+                    var eq = line.IndexOf('=');
+                    if (eq <= 0)
                         continue;
 
-                    var key = parts[0].Trim();
-                    var value = parts[1].Trim();
+                    var key = line[..eq].Trim();
+                    var value = line[..(eq + 1)].Trim();
 
                     switch (key)
                     {

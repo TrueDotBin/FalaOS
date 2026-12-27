@@ -13,7 +13,7 @@ namespace FalaOS.Config
         private const string Key24HourClock = "clock24";
 
         /// <summary>
-        /// Whether to use a 24-hour clock instead of the 12=hour one.
+        /// Whether to use a 24-hour clock instead of the 12-hour one.
         /// </summary>
         public static bool Use24HourClock { get; set; } = true;
 
@@ -21,7 +21,7 @@ namespace FalaOS.Config
         /// Loads a configuration from the specified <paramref name="path"/>.
         /// </summary>
         /// <param name="path">The path of the configuration file.</param>
-        /// <returns>Whether the configuration was loaded sucessfully.</returns>
+        /// <returns>Whether the configuration was loaded successfully.</returns>
         public static bool Load(string path)
         {
             if (!FileSystemSetup.Success)
@@ -36,16 +36,15 @@ namespace FalaOS.Config
 
                 foreach (var line in lines)
                 {
-                    if (line.StartsWith('#') || !line.Contains('='))
+                    if (line.StartsWith('#'))
                         continue;
 
-                    var parts = line.Split('=');
-
-                    if (parts.Length < 2)
+                    var eq = line.IndexOf('=');
+                    if (eq <= 0)
                         continue;
 
-                    var key = parts[0].Trim();
-                    var value = parts[1].Trim();
+                    var key = line[..eq].Trim();
+                    var value = line[..(eq + 1)].Trim();
 
                     switch (key)
                     {
@@ -67,7 +66,7 @@ namespace FalaOS.Config
         /// Saves the configuration to the specified <paramref name="path"/>.
         /// </summary>
         /// <param name="path">The path of the configuration file.</param>
-        /// <returns>Whether the configuration was saved sucessfully.</returns>
+        /// <returns>Whether the configuration was saved successfully.</returns>
         public static bool Save(string path)
         {
             if (!FileSystemSetup.Success)

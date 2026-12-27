@@ -76,7 +76,10 @@ namespace FalaOS.FileSystem
         public static readonly string StateFilePath =
             Path.Combine(EtcPath, "_state");
 
-        static BasePaths()
+        /// <summary>
+        /// Ensures that all the directories exist.
+        /// </summary>
+        public static void EnsureDirectories()
         {
             if (!FileSystemSetup.Success)
                 return;
