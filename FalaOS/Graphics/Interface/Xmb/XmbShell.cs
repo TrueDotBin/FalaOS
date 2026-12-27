@@ -6,6 +6,7 @@ using FalaOS.FileSystem;
 using FalaOS.Graphics.Animation;
 using FalaOS.Graphics.Interface.Animation;
 using FalaOS.Graphics.Interface.Xmb.Screens;
+using FalaOS.Input;
 using FalaOS.Power;
 using System;
 using System.Collections.Generic;
@@ -186,12 +187,12 @@ namespace FalaOS.Graphics.Interface.Xmb
         {
             WaveRenderer.Update();
 
-            if (!KeyboardManager.TryReadKey(out var key))
+            if (!InputRouter.TryPoll(out var action))
                 return;
 
-            switch (key.Key)
+            switch (action)
             {
-                case Key.LeftArrow:
+                case InputAction.Left:
                     if (_categoryIndex > 0)
                     {
                         _categoryIndex--;
@@ -203,7 +204,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                     break;
 
-                case Key.RightArrow:
+                case InputAction.Right:
                     if (_categoryIndex < _categories.Count - 1)
                     {
                         _categoryIndex++;
@@ -215,7 +216,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                     break;
 
-                case Key.UpArrow:
+                case InputAction.Up:
                     if (_itemIndex > 0)
                     {
                         _itemIndex--;
@@ -226,7 +227,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                     break;
 
-                case Key.DownArrow:
+                case InputAction.Down:
                     if (_itemIndex < _categories[_categoryIndex].Items.Count - 1)
                     {
                         _itemIndex++;
@@ -237,7 +238,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                     break;
 
-                case Key.Enter or Key.Spacebar:
+                case InputAction.Confirm:
                     _categories[_categoryIndex].Items[_itemIndex].Activated?.Invoke();
                     break;
             }

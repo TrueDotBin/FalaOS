@@ -4,6 +4,7 @@ using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
 using FalaOS.Graphics.Animation;
 using FalaOS.Graphics.Interface.Animation;
+using FalaOS.Input;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -97,12 +98,12 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 if (opt.OnRefresh is not null && opt.OnAdjust is null)
                     opt.Value = opt.OnRefresh.Invoke();
 
-            if (!KeyboardManager.TryReadKey(out var key))
+            if (!InputRouter.TryPoll(out var action))
                 return;
 
-            switch (key.Key)
+            switch (action)
             {
-                case Key.UpArrow:
+                case InputAction.Up:
                     if (_index > 0)
                     {
                         _index--;
@@ -113,7 +114,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
 
                     break;
 
-                case Key.DownArrow:
+                case InputAction.Down:
                     if (_index < _options.Count - 1)
                     {
                         _index++;
@@ -124,7 +125,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
 
                     break;
 
-                case Key.LeftArrow:
+                case InputAction.Left:
                     {
                         var option = _options[_index];
                         
@@ -138,7 +139,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         break;
                     }
 
-                case Key.RightArrow:
+                case InputAction.Right:
                     {
                         var option = _options[_index];
 
@@ -152,7 +153,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         break;
                     }
 
-                case Key.Enter or Key.Spacebar:
+                case InputAction.Confirm:
                     {
                         var option = _options[_index];
                         option.Activated?.Invoke();
@@ -160,7 +161,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         break;
                     }
 
-                case Key.Escape:
+                case InputAction.Back:
                     XmbShell.Exit();
                     break;
             }

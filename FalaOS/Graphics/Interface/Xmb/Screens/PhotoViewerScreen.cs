@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
+using FalaOS.Input;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -44,12 +45,12 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         {
             WaveRenderer.Update();
 
-            if (!KeyboardManager.TryReadKey(out var key))
+            if (!InputRouter.TryPoll(out var action))
                 return;
 
-            switch (key.Key)
+            switch (action)
             {
-                case Key.Escape:
+                case InputAction.Back:
                     XmbShell.Exit();
                     break;
             }

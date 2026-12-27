@@ -2,6 +2,7 @@
 using FalaOS.Assets;
 using FalaOS.Extensions;
 using FalaOS.Graphics.Interface.Xmb.Screens;
+using FalaOS.Input;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -35,12 +36,12 @@ namespace FalaOS.Graphics.Interface.Xmb
             if (!_isOpen)
                 return;
 
-            if (!KeyboardManager.TryReadKey(out var key))
+            if (!InputRouter.TryPoll(out var action))
                 return;
 
-            switch (key.Key)
+            switch (action)
             {
-                case Key.Escape:
+                case InputAction.Back:
                     Close();
                     break;
             }
