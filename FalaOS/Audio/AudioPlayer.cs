@@ -62,7 +62,7 @@ namespace FalaOS.Audio
         /// <param name="path">The path of the audio file.</param>
         /// <param name="stopPrevious">Whether the previous playback should be stopped.</param>
         /// <returns>Whether the playback has started successfully.</returns>
-        public static bool Playback(string path, bool stopPrevious = false)
+        public static bool Play(string path, bool stopPrevious = false)
             => Play(File.ReadAllBytes(path), stopPrevious);
     }
 }

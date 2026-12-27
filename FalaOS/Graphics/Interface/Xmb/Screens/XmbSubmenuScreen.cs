@@ -107,6 +107,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     {
                         _index--;
                         UpdateTween();
+
+                        XmbAudio.PlaySelectSound();
                     }
 
                     break;
@@ -116,6 +118,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     {
                         _index++;
                         UpdateTween();
+
+                        XmbAudio.PlaySelectSound();
                     }
 
                     break;
@@ -126,7 +130,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         
                         var newValue = option.OnAdjust?.Invoke(false);
                         if (newValue is not null)
+                        {
                             option.Value = newValue;
+                            XmbAudio.PlaySelectSound();
+                        }
 
                         break;
                     }
@@ -137,7 +144,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
 
                         var newValue = option.OnAdjust?.Invoke(true);
                         if (newValue is not null)
+                        {
                             option.Value = newValue;
+                            XmbAudio.PlaySelectSound();
+                        }
 
                         break;
                     }

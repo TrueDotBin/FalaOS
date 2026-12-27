@@ -197,6 +197,8 @@ namespace FalaOS.Graphics.Interface.Xmb
                         _categoryIndex--;
                         _itemIndex = 0;
                         UpdateTween();
+
+                        XmbAudio.PlaySelectSound();
                     }
 
                     break;
@@ -207,6 +209,8 @@ namespace FalaOS.Graphics.Interface.Xmb
                         _categoryIndex++;
                         _itemIndex = 0;
                         UpdateTween();
+
+                        XmbAudio.PlaySelectSound();
                     }
 
                     break;
@@ -216,6 +220,8 @@ namespace FalaOS.Graphics.Interface.Xmb
                     {
                         _itemIndex--;
                         UpdateTween();
+
+                        XmbAudio.PlaySelectSound();
                     }
 
                     break;
@@ -225,6 +231,8 @@ namespace FalaOS.Graphics.Interface.Xmb
                     {
                         _itemIndex++;
                         UpdateTween();
+
+                        XmbAudio.PlaySelectSound();
                     }
 
                     break;
