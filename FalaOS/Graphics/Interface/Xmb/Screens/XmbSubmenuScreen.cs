@@ -61,8 +61,6 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         public Image? Icon { get; } = icon;
 
         private readonly List<Option> _options = options;
-        private int _index;
-        private float _displayIndex;
         private ListWidget _list;
 
         private const int IconY = 98;
@@ -84,7 +82,6 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         {
             const int Gap = 2;
 
-            _index = 0;
             _list = new();
 
             foreach (var item in _options)
