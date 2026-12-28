@@ -64,6 +64,12 @@ namespace FalaOS.FileSystem
             Path.Combine(UserPath, "photos");
 
         /// <summary>
+        /// The directory where FalaOS stores the user's documents.
+        /// </summary>
+        public static readonly string DocumentsPath =
+            Path.Combine(UserPath, "documents");
+
+        /// <summary>
         /// The file where FalaOS stores its user configuration.
         /// </summary>
         public static readonly string ConfigFilePath =
@@ -93,6 +99,7 @@ namespace FalaOS.FileSystem
             Directory.CreateDirectory(UserPath);
             Directory.CreateDirectory(PhotosPath);
             Directory.CreateDirectory(AudioPath);
+            Directory.CreateDirectory(Documents);
         }
     }
 }
