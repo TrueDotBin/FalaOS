@@ -99,7 +99,7 @@ namespace FalaOS.FileSystem
             Directory.CreateDirectory(UserPath);
             Directory.CreateDirectory(PhotosPath);
             Directory.CreateDirectory(AudioPath);
-            Directory.CreateDirectory(Documents);
+            Directory.CreateDirectory(DocumentsPath);
         }
     }
 }
