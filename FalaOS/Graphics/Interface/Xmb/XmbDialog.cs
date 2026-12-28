@@ -69,13 +69,11 @@ namespace FalaOS.Graphics.Interface.Xmb
             var centerY = CanvasManager.DesignHeight / 2;
 
             var lines = Content.Replace("\r\n", "\n").Split('\n');
-            var width = font.MeasureString(Content, FontSize);
             var lineHeight = font.GetLineHeight(FontSize);
-            var height = lineHeight * lines.Length;
-            var topY = centerY - height / 2;
 
             var step = lineHeight + LineGap;
             var blockH = lines.Length * step - LineGap;
+            var topY = centerY - blockH / 2;
 
             var topLineY = topY - Padding;
             var bottomLineY = topY + blockH + Padding;
