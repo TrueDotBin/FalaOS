@@ -49,7 +49,7 @@ namespace FalaOS.Config
                         continue;
 
                     var key = line[..eq].Trim();
-                    var value = line[..(eq + 1)].Trim();
+                    var value = line[(eq + 1)..].Trim();
 
                     switch (key)
                     {
@@ -58,7 +58,9 @@ namespace FalaOS.Config
                             break;
 
                         case KeyBootCount:
-                            BootCount = int.Parse(value); // an exception will be thrown anyways
+                            if (int.TryParse(value, out var n))
+                                BootCount = n;
+
                             break;
                     }
                 }
