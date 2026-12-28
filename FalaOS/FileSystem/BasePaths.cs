@@ -74,7 +74,7 @@ namespace FalaOS.FileSystem
         /// The file where FalaOS stores its system state.
         /// </summary>
         public static readonly string StateFilePath =
-            Path.Combine(EtcPath, "_state");
+            Path.Combine(EtcPath, ".state");
 
         /// <summary>
         /// Ensures that all the directories exist.
