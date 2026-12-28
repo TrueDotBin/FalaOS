@@ -1,12 +1,10 @@
 ﻿using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
 using FalaOS.Extensions;
-using FalaOS.Graphics.Interface.Xmb.Screens;
 using FalaOS.Input;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace FalaOS.Graphics.Interface.Xmb
@@ -26,7 +24,20 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// </summary>
         public bool IsClosing { get; private set; }
 
+        private readonly List<XmbDialogButton> _buttons = [];
+        private int _buttonIndex;
+
         private bool _isOpen = true;
+
+        /// <summary>
+        /// Adds a button to this dialog.
+        /// </summary>
+        /// <returns>Itself, so multiple calls can be chained.</returns>
+        public XmbDialog AddButton(string label, Action? onConfirm)
+        {
+            _buttons.Add(new(label, onConfirm));
+            return this;
+        }
 
         /// <summary>
         /// Updates this dialog.
@@ -38,6 +49,31 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             switch (action)
             {
+                case InputAction.Left:
+                    if (_buttonIndex > 0)
+                    {
+                        _buttonIndex--;
+                        XmbAudio.PlaySelectSound();
+                    }
+
+                    break;
+
+                case InputAction.Right:
+                    if (_buttonIndex < _buttons.Count - 1)
+                    {
+                        _buttonIndex++;
+                        XmbAudio.PlaySelectSound();
+                    }
+
+                    break;
+
+                case InputAction.Confirm:
+                    if (_buttons.Count > 0)
+                        _buttons[_buttonIndex].OnConfirm?.Invoke();
+
+                    Close();
+                    break;
+
                 case InputAction.Back:
                     Close();
                     break;
@@ -73,10 +109,13 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             var step = lineHeight + LineGap;
             var blockH = lines.Length * step - LineGap;
-            var topY = centerY - blockH / 2;
+
+            var buttonRowH = _buttons.Count > 0 ? 24 : 0;
+            var totalH = blockH + buttonRowH;
+            var topY = centerY - totalH / 2;
 
             var topLineY = topY - Padding;
-            var bottomLineY = topY + blockH + Padding;
+            var bottomLineY = topY + blockH + Padding + (buttonRowH > 0 ? buttonRowH : 0);
 
             CanvasManager.Line(Theme.TextSelected, LineLeft, topLineY, LineRight, topLineY);
 
@@ -86,10 +125,57 @@ namespace FalaOS.Graphics.Interface.Xmb
                     AssetLoader.Fonts.InterRegular, FontSize);
             }
 
+            if (_buttons.Count > 0)
+                DrawButtons(topY + blockH + Padding);
+
             CanvasManager.Line(Theme.TextSelected, LineLeft, bottomLineY, LineRight, bottomLineY);
 
-            CanvasManager.TextAligned("Escape - Close", Theme.TextSelected, CanvasManager.DesignBounds,
+            var hint = _buttons.Count > 0
+                ? "Escape - Close | Enter - Confirm | Left Arrow - Previous button | Right Arrow - Next button"
+                : "Escape - Close";
+
+            CanvasManager.TextAligned(hint, Theme.TextSelected, CanvasManager.DesignBounds,
                 HorizontalAlignment.Center, VerticalAlignment.Bottom, AssetLoader.Fonts.InterRegular, 10);
+        }
+
+        private void DrawButtons(int y)
+        {
+            const int ButtonFontSize = 14;
+            const int ButtonGap = 24;
+            const int ButtonPadX = 10;
+            const int ButtonHeight = 18;
+
+            var buttonFont = AssetLoader.Fonts.InterBold;
+
+            var widths = new int[_buttons.Count];
+            var totalW = 0;
+
+            for (int i = 0; i < _buttons.Count; i++)
+            {
+                widths[i] = buttonFont.MeasureString(_buttons[i].Label, ButtonFontSize) + ButtonPadX * 2;
+                totalW += widths[i] + (i > 0 ? ButtonGap : 0);
+            }
+
+            var x = (CanvasManager.DesignWidth - totalW) / 2;
+
+            for (int i = 0; i < _buttons.Count; i++)
+            {
+                var selected = i == _buttonIndex;
+                var rect = new Rectangle(x, y, widths[i], ButtonHeight);
+
+                if (selected)
+                {
+                    CanvasManager.FillRect(Theme.DialogButton,
+                        rect.X, rect.Y, rect.Width, rect.Height);
+                }
+
+                CanvasManager.TextAligned(_buttons[i].Label,
+                    selected ? Theme.TextSelected : Theme.TextDim,
+                    rect, HorizontalAlignment.Center, VerticalAlignment.Center,
+                    buttonFont, ButtonFontSize);
+
+                x += widths[i] + ButtonGap;
+            }
         }
 
         /// <summary>

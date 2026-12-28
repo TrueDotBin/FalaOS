@@ -62,8 +62,21 @@ namespace FalaOS.Graphics.Interface.Xmb
                     SwitchTo(info);
                 }),
 
-                new XmbItem("Power Off", AssetLoader.Icons.Items.PowerOff, () => PowerManager.Shutdown()),
-                new XmbItem("Restart", AssetLoader.Icons.Items.Restart, () => PowerManager.Reboot())
+                new XmbItem("Power Off", AssetLoader.Icons.Items.PowerOff, () =>
+                {
+                    var yesButton = new XmbDialogButton("Yes", () => PowerManager.Shutdown());
+                    var noButton = new XmbDialogButton("No");
+
+                    XmbDialogManager.Open("Power off now?", yesButton, noButton);
+                }),
+
+                new XmbItem("Restart", AssetLoader.Icons.Items.Restart, () =>
+                {
+                    var yesButton = new XmbDialogButton("Yes", () => PowerManager.Reboot());
+                    var noButton = new XmbDialogButton("No");
+
+                    XmbDialogManager.Open("Restart now?", yesButton, noButton);
+                })
             ]),
 
             new XmbCategory("Photo", AssetLoader.Icons.Categories.Photo,

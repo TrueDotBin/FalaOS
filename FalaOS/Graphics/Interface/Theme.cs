@@ -41,5 +41,10 @@ namespace FalaOS.Graphics.Interface
         /// The background of a dialog.
         /// </summary>
         public static readonly Color DialogBackground = Color.FromArgb(180, 128, 128, 128);
+
+        /// <summary>
+        /// The color of a dialog's button.
+        /// </summary>
+        public static readonly Color DialogButton = Color.FromArgb(180, 200, 200, 200);
     }
 }

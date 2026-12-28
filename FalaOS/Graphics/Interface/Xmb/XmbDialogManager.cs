@@ -20,9 +20,14 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// <summary>
         /// Opens a new dialog.
         /// </summary>
-        public static void Open(string content)
+        public static void Open(string content, params XmbDialogButton[] buttons)
         {
-            _dialogs.Add(new XmbDialog(content));
+            var dialog = new XmbDialog(content);
+
+            foreach (var button in buttons)
+                dialog.AddButton(button.Label, button.OnConfirm);
+
+            _dialogs.Add(dialog);
         }
 
         /// <summary>
