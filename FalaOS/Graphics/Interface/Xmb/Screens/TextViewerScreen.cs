@@ -70,7 +70,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             const int LineGap = 5;
             const int FontSize = 8;
 
-            var font = AssetLoader.Fonts.InterRegular;
+            var font = AssetLoader.Fonts.JBMRegular;
             var lineHeight = font.GetLineHeight(FontSize);
 
             CanvasManager.Clear(Color.White);

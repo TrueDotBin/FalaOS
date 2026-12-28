@@ -29,6 +29,11 @@ namespace FalaOS.Assets
             /// The bold variant of the Inter font.
             /// </summary>
             public static TrueTypeFont InterBold { get; internal set; }
+
+            /// <summary>
+            /// The regular variant of the JetBrains Mono font.
+            /// </summary>
+            public static TrueTypeFont JBMRegular { get; internal set; }
         }
 
         /// <summary>
@@ -169,6 +174,14 @@ namespace FalaOS.Assets
                 return false;
             }
 
+
+            if (!TryLoadResource(BasePaths.FontsPath, "jetbrainsmono-regular.ttf", "FalaOS.Resources.Fonts.JBMRegular.ttf",
+                asm, out var jbmRegBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load JetBrains Mono Regular font");
+                return false;
+            }
+
             if (!TryLoadResource(BasePaths.FontsPath, "inter-bold.ttf", "FalaOS.Resources.Fonts.InterBold.ttf",
                 asm, out var interBoldBytes))
             {
@@ -262,6 +275,7 @@ namespace FalaOS.Assets
 
             Fonts.InterRegular = new(interRegBytes);
             Fonts.InterBold = new(interBoldBytes);
+            Fonts.JBMRegular = new(jbmRegBytes);
 
             Icons.Categories.Settings = new(settingsBytes);
             Icons.Categories.Photo = new(photoBytes);
