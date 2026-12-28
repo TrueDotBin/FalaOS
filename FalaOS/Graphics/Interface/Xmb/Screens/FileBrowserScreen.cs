@@ -16,13 +16,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// </summary>
         public Action<string>? OnFile { get; }
 
-        private string[] _filters = [];
-
         public FileBrowserScreen(Image? icon, string path, Action<string>? onFile, params string[] filters) :
             base(icon, GenerateOptionsFromDirEntry(path, onFile, filters))
         {
             OnFile = onFile;
-            _filters = filters;
         }
 
         private static List<Option> GenerateOptionsFromDirEntry(string path, Action<string>? onFile, string[] filters)
