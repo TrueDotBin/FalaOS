@@ -50,6 +50,11 @@ namespace FalaOS.Assets
                 /// The "Photo" category icon.
                 /// </summary>
                 public static Png Photo { get; internal set; }
+
+                /// <summary>
+                /// The "File" category icon, uses the exact same icon as <see cref="Items.File"/>.
+                /// </summary>
+                public static Png File => Items.File;
             }
 
             /// <summary>

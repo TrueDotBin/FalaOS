@@ -91,7 +91,21 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                     SwitchTo(browser);
                 })
-            ])
+            ]),
+
+            new XmbCategory("File", AssetLoader.Icons.Categories.File,
+            [
+                new XmbItem("Memory Stick (Text Viewer)", AssetLoader.Icons.Items.MemoryStick, () =>
+                {
+                    var browser = new FileBrowserScreen(AssetLoader.Icons.Items.MemoryStick, BasePaths.DocumentsPath, (p) =>
+                    {
+                        var viewer =  new TextViewerScreen(p);
+                        SwitchTo(viewer);
+                    }, ".txt", ".cfg");
+
+                    SwitchTo(browser);
+                })
+            ]),
         ];
 
         private static int _categoryIndex = 0;
