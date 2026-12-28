@@ -50,13 +50,13 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     break;
 
                 case InputAction.Down:
-                    if (_linePos > _lines.Length - 1)
+                    if (_linePos < _lines.Length - 1)
                         _linePos++;
 
                     break;
 
                 case InputAction.Up:
-                    if (_linePos < 0)
+                    if (_linePos > 0)
                         _linePos--;
 
                     break;
