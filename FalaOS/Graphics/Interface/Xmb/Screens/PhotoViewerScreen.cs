@@ -3,6 +3,7 @@ using Cosmos.Kernel.System.Input;
 using FalaOS.Input;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 
 namespace FalaOS.Graphics.Interface.Xmb.Screens
@@ -63,6 +64,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         {
             if (_image is null)
                 return;
+
+            CanvasManager.Clear(Color.Black);
 
             var imgW = _image.Width;
             var imgH = _image.Height;
