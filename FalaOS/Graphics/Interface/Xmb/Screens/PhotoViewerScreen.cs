@@ -21,10 +21,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             {
                 var ext = Path.GetExtension(path);
 
-                if (ext.EndsWith("bmp"))
+                if (ext.Equals(".bmp", StringComparison.OrdinalIgnoreCase))
                     return new Bitmap(path);
 
-                if (ext.EndsWith("png"))
+                if (ext.Equals(".png", StringComparison.OrdinalIgnoreCase))
                     return new Png(path);
 
                 XmbDialogManager.Open("The data is unsupported.");
