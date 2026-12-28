@@ -133,7 +133,6 @@ namespace FalaOS.FileSystem
                         "Unless you want to modify system icons or fonts, you don't need to touch this folder.");
 
                 SystemState.HasCreatedDefaultFiles = true;
-                SystemState.Save(BasePaths.StateFilePath);
 
                 return true;
             }
