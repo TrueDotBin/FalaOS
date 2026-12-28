@@ -12,7 +12,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
     /// </summary>
     public sealed class PhotoViewerScreen(string path) : IXmbScreen
     {
-        private Image? _image = Load(path);
+        private string _path = path;
+        private Image? _image;
   
         private static Image? Load(string path)
         {
@@ -38,6 +39,12 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
 
                 return null;
             }
+        }
+
+        /// <inheritdoc/>
+        public void Open()
+        {
+            _image = Load(_path);
         }
 
         /// <inheritdoc/>
