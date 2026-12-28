@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Graphics.Fonts;
 using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
 using FalaOS.Input;
@@ -7,6 +8,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FalaOS.Graphics.Interface.Xmb.Screens
 {
@@ -16,16 +18,20 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
     public sealed class TextViewerScreen(string path) : IXmbScreen
     {
         private string _path = path;
-        private string _content;
         private int _linePos;
-        private string[] _lines;
-  
+        private string[]? _lines;
+
+        private TrueTypeFont _font;
+        private int _lineHeight;
+
+        private const int FontSize = 8;
+
         private void Load(string path)
         {
             try
             {
-                _content = File.ReadAllText(path, Encodings.Utf8NoBom);
-                _lines = _content.Replace("\r\n", "\n").Split('\n');
+                var content = File.ReadAllText(path, Encodings.Utf8NoBom);
+                _lines = content.Replace("\r\n", "\n").Split('\n');
             }
             catch (Exception ex)
             {
@@ -38,6 +44,9 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         public void Open()
         {
             Load(_path);
+
+            _font = AssetLoader.Fonts.JBMRegular;
+            _lineHeight = _font.GetLineHeight(FontSize);
         }
 
         /// <inheritdoc/>
@@ -50,7 +59,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     break;
 
                 case InputAction.Down:
-                    if (_linePos < _lines.Length - 1)
+                    if (_linePos < _lines?.Length - 1)
                         _linePos++;
 
                     break;
@@ -66,25 +75,24 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// <inheritdoc/>
         public void Render()
         {
+            if (_lines is null)
+                return;
+
             const int Padding = 2;
             const int LineGap = 5;
-            const int FontSize = 8;
-
-            var font = AssetLoader.Fonts.JBMRegular;
-            var lineHeight = font.GetLineHeight(FontSize);
 
             CanvasManager.Clear(Color.White);
 
-            var step = lineHeight + LineGap;
+            var step = _lineHeight + LineGap;
             for (int i = 0; i < _lines.Length; i++)
             {
                 var lineY = Padding + (i - _linePos) * step;
 
-                if (lineY + lineHeight < 0 || lineY > CanvasManager.DesignHeight)
+                if (lineY + _lineHeight < 0 || lineY > CanvasManager.DesignHeight)
                     continue;
 
                 var line = _lines[i];
-                CanvasManager.Text(line, Color.Black, Padding, lineY, font, FontSize);
+                CanvasManager.Text(line, Color.Black, Padding, lineY, _font, FontSize);
             }
 
             CanvasManager.TextAligned($"{_path} | Escape - Back | Up/Down - Scroll", Color.FromArgb(120, Color.Black),
