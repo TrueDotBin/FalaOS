@@ -31,6 +31,12 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         private const int Padding = 2;
         private const int FontSize = 8;
 
+        private int MeasureTextWidth(string text)
+        {
+            var pixelWidth = _font.MeasureString(text, CanvasManager.S(FontSize));
+            return (int)Math.Ceiling(pixelWidth / CanvasManager.ScaleX);
+        }
+
         private void Load(string path)
         {
             try
@@ -52,13 +58,13 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             _font = AssetLoader.Fonts.JBMRegular;
             _lineHeight = _font.GetLineHeight(FontSize);
             _horizontalOffset = 0;
-            _horizontalScrollStep = Math.Max(1, _font.MeasureString("M", FontSize));
+            _horizontalScrollStep = Math.Max(1, MeasureTextWidth("M"));
 
             if (_lines is not null)
             {
                 var widestLine = 0;
                 foreach (var line in _lines)
-                    widestLine = Math.Max(widestLine, _font.MeasureString(line, FontSize));
+                    widestLine = Math.Max(widestLine, MeasureTextWidth(line));
 
                 _maxHorizontalOffset = Math.Max(0, widestLine - (CanvasManager.DesignWidth - Padding * 2));
             }
