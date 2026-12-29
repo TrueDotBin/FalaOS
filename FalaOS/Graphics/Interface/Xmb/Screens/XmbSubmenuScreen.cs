@@ -99,6 +99,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     OnAdjust = item.OnAdjust,
                     OnRefresh = item.OnRefresh,
                     Activated = item.Activated,
+                    OnMenu = item.OnMenu,
 
                     SelectedTextSettings =
                     {

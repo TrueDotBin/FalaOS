@@ -50,7 +50,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 var opt = new Option(info.Name, info.CreationTime.ToString("dd/MM/yy"), () =>
                 {
                     XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, info.FullName, onFile, filters));
-                }, icon: AssetLoader.Icons.Items.Folder);
+                }, icon: AssetLoader.Icons.Items.Folder, onMenu: () =>
+                {
+                    XmbDialogManager.Open($"Directory Name: {info.Name}\nLast Modified: {info.LastWriteTime:dd/MM/yy HH:mm:ss}");
+                });
 
                 options.Add(opt);
             }
@@ -64,7 +67,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         onFile(info.FullName);
                     else
                         XmbDialogManager.Open($"No handler found for {info.Name}");
-                }, icon: AssetLoader.Icons.Items.File);
+                }, icon: AssetLoader.Icons.Items.File, onMenu: () =>
+                {
+                    XmbDialogManager.Open($"File Name: {info.Name}\nSize: {info.Length} bytes\nLast Modified: {info.LastWriteTime:dd/MM/yy HH:mm:ss}");
+                });
 
                 options.Add(opt);
             }
