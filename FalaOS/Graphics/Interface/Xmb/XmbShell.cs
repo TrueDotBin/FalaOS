@@ -37,14 +37,30 @@ namespace FalaOS.Graphics.Interface.Xmb
                         }),
 
                         new XmbSubmenuScreen.Option("Wallpaper Mode", Enum.GetName(WallpaperRenderer.Mode),
-                            onAdjust: (_) =>
+                            onAdjust: (right) =>
                         {
                             var values = Enum.GetValues<WallpaperMode>();
 
                             var index = (int)WallpaperRenderer.Mode;
-                            var newIndex = (index + 1) % values.Length;
 
-                            WallpaperRenderer.Mode = (WallpaperMode)newIndex;
+                            var count = values.Length;
+                            var newIndex = right
+                                ? (index + 1) % count
+                                : (index - 1 + count) % count;
+
+                            var newMode = (WallpaperMode)newIndex;
+
+                            if (newMode == WallpaperMode.Photo && string.IsNullOrEmpty(WallpaperRenderer.WallpaperPath))
+                            {
+                                XmbDialogManager.Open("There is no wallpaper set.\n" +
+                                    "Go to [Photo], open an image and then\n" +
+                                    "select [Set as Wallpaper] from the control\n" +
+                                    "panel to save the image for use as wallpaper.");
+
+                                return null;
+                            }
+
+                            WallpaperRenderer.Mode = newMode;
                             return Enum.GetName(WallpaperRenderer.Mode);
                         })
                     ]);
