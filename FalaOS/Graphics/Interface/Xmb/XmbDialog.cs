@@ -2,6 +2,7 @@
 using FalaOS.Assets;
 using FalaOS.Extensions;
 using FalaOS.Input;
+using FalaOS.Utils;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -104,7 +105,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             var centerY = CanvasManager.DesignHeight / 2;
 
-            var lines = Content.Replace("\r\n", "\n").Split('\n');
+            var lines = CommonUtils.GetLines(Content);
             var lineHeight = font.GetLineHeight(FontSize);
 
             var step = lineHeight + LineGap;
@@ -160,7 +161,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             for (int i = 0; i < _buttons.Count; i++)
             {
-                var selected = i == _buttonIndex;
+                var selected = CommonUtils.DetermineSelected(i, _buttonIndex);
                 var rect = new Rectangle(x, y, widths[i], ButtonHeight);
 
                 if (selected)

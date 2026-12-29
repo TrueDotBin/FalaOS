@@ -3,6 +3,7 @@ using Cosmos.Kernel.System.Graphics.Fonts;
 using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
 using FalaOS.Input;
+using FalaOS.Utils;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -31,7 +32,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             try
             {
                 var content = File.ReadAllText(path, Encodings.Utf8NoBom);
-                _lines = content.Replace("\r\n", "\n").Split('\n');
+                _lines = CommonUtils.GetLines(content);
             }
             catch (Exception ex)
             {

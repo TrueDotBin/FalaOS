@@ -1,6 +1,7 @@
 ﻿using FalaOS.Graphics.Interface.Animation;
 using FalaOS.Graphics.Interface.Xmb;
 using FalaOS.Input;
+using FalaOS.Utils;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -116,17 +117,14 @@ namespace FalaOS.Graphics.Interface.Widgets
             for (int i = 0; i < _items.Count; i++)
             {
                 var item = _items[i];
-                var offset = i - _displayIndex;
+                var offset = CommonUtils.CalculateOffset(i, _displayIndex);
 
                 item.X = X;
                 item.Y = (int)(Y + offset * ItemHeight);
                 item.Width = Width;
                 item.Height = ItemHeight;
-                item.Selected = i == _index;
-
-                var distance = Math.Abs(offset);
-                var alpha = (int)Math.Clamp(255 - distance * 80, 0, 255);
-                item.Alpha = alpha;
+                item.Selected = CommonUtils.DetermineSelected(i, _index);
+                item.Alpha = CommonUtils.CalculateAlpha(offset);
 
                 if (item.Visible)
                     item.Render();

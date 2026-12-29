@@ -7,6 +7,7 @@ using FalaOS.Graphics.Interface.Animation;
 using FalaOS.Graphics.Interface.Xmb.Screens;
 using FalaOS.Input;
 using FalaOS.Power;
+using FalaOS.Utils;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -129,11 +130,11 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             for (int i = 0; i < _categories.Count; i++)
             {
-                var offset = i - _categoryDisplayIndex;
+                var offset = CommonUtils.CalculateOffset(i, _categoryDisplayIndex);
                 var cx = Margin + offset * (IconSize + Gap);
                 var x = (int)(cx - (IconSize / 2));
 
-                var selected = i == _categoryIndex;
+                var selected = CommonUtils.DetermineSelected(i, _categoryIndex);
                 var category = _categories[i];
 
                 if (x + IconSize < 0 || x > CanvasManager.DesignWidth)
@@ -185,12 +186,11 @@ namespace FalaOS.Graphics.Interface.Xmb
             {
                 var item = items[i];
 
-                var offset = i - _itemDisplayIndex;
+                var offset = CommonUtils.CalculateOffset(i, _itemDisplayIndex);
                 var y = (int)(StartY + offset * StepY - ItemHeight / 2);
-                var selected = _itemIndex == i;
+                var selected = CommonUtils.DetermineSelected(i, _itemIndex);
 
-                var distance = Math.Abs(offset);
-                var alpha = (int)Math.Clamp(255 - distance * 80, 0, 255);
+                var alpha = CommonUtils.CalculateAlpha(offset);
 
                 if (item.Icon is null)
                     CanvasManager.FillRect(selected ? Theme.IconSelected : Color.FromArgb(alpha, Color.Black),
