@@ -97,6 +97,17 @@ File
 - Do ***NOT*** add any Sony or PSP trademarks.
 - Don't add any PSP emulation or support for Linux ELF syscalls.
 
-## Note
+## Commits
 
 Commits must use the Conventional Commits specification.
+
+## Branches
+
+Branches must follow this format:
+```
+[feature|fix]/[name]
+```
+
+Where `[feature|fix]` is whether the branch adds a new feature or fixes an existing one, and `[name]` being what it adds/fixes.
+
+Do not use `[username]-[name]` (e.g., `truedotbin-text-viewer-scrolling`)
