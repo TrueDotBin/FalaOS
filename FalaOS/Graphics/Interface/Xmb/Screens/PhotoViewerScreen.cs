@@ -42,6 +42,21 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             }
         }
 
+        private void SetAsWallpaper()
+        {
+            var fileName = Path.GetFileName(_path);
+
+            var yesButton = new XmbDialogButton("Yes", () =>
+            {
+                WallpaperRenderer.Mode = WallpaperMode.Photo;
+                WallpaperRenderer.WallpaperPath = _path;
+
+                XmbDialogManager.Open($"Successfully set '{fileName}' as wallpaper");
+            });
+
+            XmbDialogManager.Open($"Set '{fileName}' as wallpaper?", yesButton, XmbDialogButton.No);
+        }
+
         /// <inheritdoc/>
         public void Open()
         {
@@ -55,6 +70,18 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             {
                 case InputAction.Back:
                     XmbShell.Exit();
+                    break;
+
+                case InputAction.Menu:
+                    var setAsWallpaperButton = new XmbDialogButton("Set as Wallpaper", () => SetAsWallpaper());
+
+                    XmbDialogManager.Open
+                    (
+                        $"Size: {_image?.Width}x{_image?.Height}\nBit depth: {(int?)_image?.ColorDepth ?? 0}",
+                        XmbDialogButton.Ok,
+                        setAsWallpaperButton
+                    );
+
                     break;
             }
         }
