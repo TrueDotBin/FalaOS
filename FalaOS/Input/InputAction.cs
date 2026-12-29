@@ -25,7 +25,7 @@ namespace FalaOS.Input
         Back,
 
         /// <summary>
-        /// The user is showing the control panel.
+        /// The user is showing the control panel/information.
         /// </summary>
         Menu,
 

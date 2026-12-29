@@ -16,7 +16,8 @@ namespace FalaOS.Input
             [Key.RightArrow] = InputAction.Right,
             [Key.Enter] = InputAction.Confirm,
             [Key.Spacebar] = InputAction.Confirm,
-            [Key.Escape] = InputAction.Back
+            [Key.Escape] = InputAction.Back,
+            [Key.Tab] = InputAction.Menu
         };
 
         /// <summary>
