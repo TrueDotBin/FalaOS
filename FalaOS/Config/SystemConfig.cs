@@ -1,4 +1,5 @@
 ﻿using FalaOS.FileSystem;
+using FalaOS.Graphics.Interface;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,6 +12,8 @@ namespace FalaOS.Config
     public static class SystemConfig
     {
         private const string Key24HourClock = "clock24";
+        private const string KeyWallpaperPath = "wallpaper";
+        private const string KeyWallpaperMode = "wallpaperMode";
 
         /// <summary>
         /// Whether to use a 24-hour clock instead of the 12-hour one.
@@ -51,6 +54,16 @@ namespace FalaOS.Config
                         case Key24HourClock:
                             Use24HourClock = value == "true";
                             break;
+
+                        case KeyWallpaperPath:
+                            WallpaperRenderer.WallpaperPath = value;
+                            break;
+
+                        case KeyWallpaperMode:
+                            if (Enum.TryParse<WallpaperMode>(value, true, out var mode))
+                                WallpaperRenderer.Mode = mode;
+
+                            break;
                     }
                 }
 
@@ -80,6 +93,8 @@ namespace FalaOS.Config
                 sb.AppendLine("# It is suggested that you use the UI to modify a setting");
                 sb.AppendLine();
                 sb.AppendLine($"{Key24HourClock}={(Use24HourClock ? "true" : "false")}");
+                sb.AppendLine($"{KeyWallpaperPath}={WallpaperRenderer.WallpaperPath}");
+                sb.AppendLine($"{KeyWallpaperMode}={Enum.GetName(WallpaperRenderer.Mode)}");
 
                 File.WriteAllText(path, sb.ToString(), Encodings.Utf8NoBom);
 
