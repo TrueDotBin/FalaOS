@@ -65,6 +65,11 @@ namespace FalaOS.Graphics.Interface.Widgets
         /// </summary>
         public Action? Activated { get; set; }
 
+        /// <summary>
+        /// Called when the user presses the Menu action.
+        /// </summary>
+        public Action? OnMenu { get; set; }
+
         /// <inheritdoc/>
         public override void Render()
         {

@@ -22,7 +22,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// A single option row in a submenu.
         /// </summary>
         public sealed class Option(string label, string? value = null, Action? activated = null,
-            Func<bool, string?>? onAdjust = null, Func<string>? onRefresh = null, Image? icon = null)
+            Func<bool, string?>? onAdjust = null, Func<string>? onRefresh = null, Image? icon = null, Action? onMenu = null)
         {
             /// <summary>
             /// The row label (left side).
@@ -38,6 +38,11 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             /// Called when the user confirms the row.
             /// </summary>
             public Action? Activated { get; } = activated;
+
+            /// <summary>
+            /// Called when the user presses the Menu action..
+            /// </summary>
+            public Action? OnMenu { get; } = onMenu;
 
             /// <summary>
             /// Optional left/right value cycling (returns new value string).

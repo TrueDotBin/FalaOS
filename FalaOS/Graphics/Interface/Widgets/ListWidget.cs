@@ -105,6 +105,10 @@ namespace FalaOS.Graphics.Interface.Widgets
                 case InputAction.Confirm:
                     _items[_index].Activated?.Invoke();
                     break;
+
+                case InputAction.Menu:
+                    _items[_index].OnMenu?.Invoke();
+                    break;
             }
         }
 
