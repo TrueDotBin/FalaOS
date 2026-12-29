@@ -97,8 +97,6 @@ File
 - Do ***NOT*** add any Sony or PSP trademarks.
 - Don't add any PSP emulation or support for Linux ELF syscalls.
 
----
+## Note
 
-Not affiliated with Sony.
-
-[cosmos-elf]: https://github.com/SGCoder1/Cosmos.Executable.ELF
+Commits must use the Conventional Commits specification.
