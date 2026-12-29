@@ -93,7 +93,6 @@ namespace FalaOS.Graphics.Interface.Xmb
             const int LineLeft = 75;
             const int LineRight = 405;
             const int Padding = 10;
-            const int LineGap = 2;
             const int TextLeft = 84;
 
             var screenW = CanvasManager.Canvas!.Width;
@@ -105,11 +104,11 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             var centerY = CanvasManager.DesignHeight / 2;
 
-            var lines = CommonUtils.GetLines(Content);
+            var textWidth = LineRight - TextLeft;
+            var lines = CanvasManager.GetWrappedLines(Content, textWidth, font, FontSize);
             var lineHeight = font.GetLineHeight(FontSize);
 
-            var step = lineHeight + LineGap;
-            var blockH = lines.Length * step - LineGap;
+            var blockH = lines.Length * lineHeight;
 
             var buttonRowH = _buttons.Count > 0 ? 24 : 0;
             var totalH = blockH + buttonRowH;
@@ -120,11 +119,9 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             CanvasManager.Line(Theme.TextSelected, LineLeft, topLineY, LineRight, topLineY);
 
-            for (int i = 0; i < lines.Length; i++)
-            {
-                CanvasManager.Text(lines[i], Theme.TextSelected, TextLeft, topY + i * step,
-                    AssetLoader.Fonts.InterRegular, FontSize);
-            }
+            CanvasManager.TextWrappedAligned(Content, Theme.TextSelected,
+                new Rectangle(TextLeft, topY, textWidth, blockH), textWidth, blockH,
+                HorizontalAlignment.Left, VerticalAlignment.Top, font, FontSize);
 
             if (_buttons.Count > 0)
                 DrawButtons(topY + blockH + Padding);

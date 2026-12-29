@@ -52,9 +52,9 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                             if (newMode == WallpaperMode.Photo && string.IsNullOrEmpty(WallpaperRenderer.WallpaperPath))
                             {
-                                XmbDialogManager.Open("There is no wallpaper set.\n" +
-                                    "Go to [Photo], open an image and then\n" +
-                                    "select [Set as Wallpaper] from the control\n" +
+                                XmbDialogManager.Open("There is no wallpaper set. " +
+                                    "Go to [Photo], open an image and then " +
+                                    "select [Set as Wallpaper] from the control " +
                                     "panel to save the image for use as wallpaper.");
 
                                 return null;
