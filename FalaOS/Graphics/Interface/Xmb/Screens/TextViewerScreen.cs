@@ -20,11 +20,14 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
     {
         private string _path = path;
         private int _linePos;
+        private int _horizontalOffset;
+        private int _maxHorizontalOffset;
         private string[]? _lines;
 
         private TrueTypeFont _font;
         private int _lineHeight;
 
+        private const int Padding = 2;
         private const int FontSize = 8;
 
         private void Load(string path)
@@ -47,6 +50,13 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
 
             _font = AssetLoader.Fonts.JBMRegular;
             _lineHeight = _font.GetLineHeight(FontSize);
+
+            var maxLineWidth = 0;
+            if (_lines is not null)
+                foreach (var line in _lines)
+                    maxLineWidth = Math.Max(maxLineWidth, _font.MeasureString(line, FontSize));
+
+            _maxHorizontalOffset = Math.Max(0, maxLineWidth - (CanvasManager.DesignWidth - Padding * 2));
         }
 
         /// <inheritdoc/>
@@ -69,6 +79,14 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         _linePos--;
 
                     break;
+
+                case InputAction.Left:
+                    _horizontalOffset = Math.Max(0, _horizontalOffset - FontSize);
+                    break;
+
+                case InputAction.Right:
+                    _horizontalOffset = Math.Min(_maxHorizontalOffset, _horizontalOffset + FontSize);
+                    break;
             }
         }
 
@@ -78,7 +96,6 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             if (_lines is null)
                 return;
 
-            const int Padding = 2;
             const int LineGap = 5;
 
             CanvasManager.Clear(Color.White);
@@ -92,10 +109,10 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     continue;
 
                 var line = _lines[i];
-                CanvasManager.Text(line, Color.Black, Padding, lineY, _font, FontSize);
+                CanvasManager.Text(line, Color.Black, Padding - _horizontalOffset, lineY, _font, FontSize);
             }
 
-            CanvasManager.TextAligned($"{_path} | Escape - Back | Up/Down - Scroll", Color.FromArgb(120, Color.Black),
+            CanvasManager.TextAligned($"{_path} | Escape - Back | Arrows - Scroll", Color.FromArgb(120, Color.Black),
                 CanvasManager.DesignBounds, HorizontalAlignment.Left, VerticalAlignment.Bottom,
                 AssetLoader.Fonts.InterRegular, 8);
         }
