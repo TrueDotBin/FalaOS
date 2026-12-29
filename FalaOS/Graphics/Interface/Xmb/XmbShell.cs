@@ -34,6 +34,18 @@ namespace FalaOS.Graphics.Interface.Xmb
                         {
                             SystemConfig.Use24HourClock = !SystemConfig.Use24HourClock;
                             return SystemConfig.Use24HourClock ? "24-Hour" : "12-Hour";
+                        }),
+
+                        new XmbSubmenuScreen.Option("Wallpaper Mode", Enum.GetName(WallpaperRenderer.Mode),
+                            onAdjust: (_) =>
+                        {
+                            var values = Enum.GetValues<WallpaperMode>();
+
+                            var index = (int)WallpaperRenderer.Mode;
+                            var newIndex = (index + 1) % values.Length;
+
+                            WallpaperRenderer.Mode = (WallpaperMode)newIndex;
+                            return Enum.GetName(WallpaperRenderer.Mode);
                         })
                     ]);
 
@@ -275,7 +287,7 @@ namespace FalaOS.Graphics.Interface.Xmb
 
             CanvasManager.Clear(Theme.Background);
 
-            WaveRenderer.Render();
+            WallpaperRenderer.Render();
 
             CanvasManager.TextAligned
             (
@@ -310,7 +322,7 @@ namespace FalaOS.Graphics.Interface.Xmb
         {
             AnimationManager.Update();
             TweenManager.Update();
-            WaveRenderer.Update();
+            WallpaperRenderer.Update();
 
             if (!InputRouter.TryPoll(out var action))
             {

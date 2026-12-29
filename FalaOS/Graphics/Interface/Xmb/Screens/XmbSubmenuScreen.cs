@@ -127,7 +127,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// <inheritdoc/>
         public override void Update(InputAction action)
         {
-            WaveRenderer.Update();
+            WallpaperRenderer.Update();
 
             if (action == InputAction.Back)
             {
@@ -141,7 +141,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// <inheritdoc/>
         public override void Render()
         {
-            WaveRenderer.Render();
+            WallpaperRenderer.Render();
 
             DrawIcon();
             base.Render();
