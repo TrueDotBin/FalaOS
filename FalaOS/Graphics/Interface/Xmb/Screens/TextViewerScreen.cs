@@ -31,8 +31,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         {
             try
             {
-                var content = File.ReadAllText(path, Encodings.Utf8NoBom);
-                _lines = CommonUtils.GetLines(content);
+                _lines = File.ReadAllLines(path, Encodings.Utf8NoBom);
             }
             catch (Exception ex)
             {
