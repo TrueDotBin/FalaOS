@@ -123,6 +123,11 @@ namespace FalaOS.Assets
             /// The sound that plays when the user makes a selection.
             /// </summary>
             public static byte[] Select { get; internal set; }
+
+            /// <summary>
+            /// The sound that plays when the system starts up.
+            /// </summary>
+            public static byte[] Startup { get; internal set; }
         }
 
         private static bool TryLoadResource(string basePath, string path, string embeddedPath, Assembly assembly, out byte[] bytes)
@@ -273,6 +278,13 @@ namespace FalaOS.Assets
                 return false;
             }
 
+            if (!TryLoadResource(BasePaths.AudioPath, "startup.wav", "FalaOS.Resources.Audio.Startup.wav",
+                asm, out var startBytes))
+            {
+                Logger.Global.Log(LogLevel.Error, "Failed to load startup sound");
+                return false;
+            }
+
             Fonts.InterRegular = new(interRegBytes);
             Fonts.InterBold = new(interBoldBytes);
             Fonts.JBMRegular = new(jbmRegBytes);
@@ -292,6 +304,7 @@ namespace FalaOS.Assets
             Icons.Items.Folder = new(folderBytes);
 
             Audio.Select = selectBytes;
+            Audio.Startup = startBytes;
 
             return true;
         }
