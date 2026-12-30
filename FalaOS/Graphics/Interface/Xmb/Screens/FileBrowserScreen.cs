@@ -16,13 +16,18 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         /// </summary>
         public Action<string>? OnFile { get; }
 
+        private string _path;
+        private string[] _filters;
+
         public FileBrowserScreen(Image? icon, string path, Action<string>? onFile, params string[] filters) :
-            base(icon, GenerateOptionsFromDirEntry(path, onFile, filters))
+            base(icon, GenerateOptionsFromDirEntry(icon, path, onFile, filters))
         {
             OnFile = onFile;
+            _path = path;
+            _filters = filters;
         }
         
-        private static void DeleteEntry(FileSystemInfo info)
+        private static void DeleteEntry(Image? icon, FileSystemInfo info, Action<string>? onFile, string path, string[] filters)
         {
             var yesButton = new XmbDialogButton("Yes", () =>
             {
@@ -30,6 +35,8 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                 {
                     info.Delete();
                     XmbDialogManager.Open($"Successfully deleted '{info.Name}'");
+
+                    XmbShell.SwitchTo(new FileBrowserScreen(icon, path, onFile, filters));
                 }
                 catch (Exception ex)
                 {
@@ -45,7 +52,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
             );
         }
 
-        private static List<Option> GenerateOptionsFromDirEntry(string path, Action<string>? onFile, string[] filters)
+        private static List<Option> GenerateOptionsFromDirEntry(Image? icon, string path, Action<string>? onFile, string[] filters)
         {
             var options = new List<Option>();
 
@@ -75,7 +82,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, info.FullName, onFile, filters));
                 }, icon: AssetLoader.Icons.Items.Folder, onMenu: () =>
                 {
-                    var deleteButton = new XmbDialogButton("Delete", () => DeleteEntry(info));
+                    var deleteButton = new XmbDialogButton("Delete", () => DeleteEntry(icon, info, onFile, path, filters));
 
                     XmbDialogManager.Open
                     (
@@ -100,7 +107,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         XmbDialogManager.Open($"No handler found for {info.Name}");
                 }, icon: AssetLoader.Icons.Items.File, onMenu: () =>
                 {
-                    var deleteButton = new XmbDialogButton("Delete", () => DeleteEntry(info));
+                    var deleteButton = new XmbDialogButton("Delete", () => DeleteEntry(icon, info, onFile, path, filters));
 
                     XmbDialogManager.Open
                     (
