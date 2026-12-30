@@ -21,6 +21,29 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         {
             OnFile = onFile;
         }
+        
+        private static void DeleteEntry(FileSystemInfo info)
+        {
+            var yesButton = new XmbDialogButton("Yes", () =>
+            {
+                try
+                {
+                    info.Delete();
+                    XmbDialogManager.Open($"Successfully deleted '{info.Name}'");
+                }
+                catch (Exception ex)
+                {
+                    XmbDialogManager.Open($"Failed to delete: {ex.Message}");
+                }
+            });
+
+            XmbDialogManager.Open
+            (
+                $"Are you sure you want to delete '{info.Name}'?",
+                XmbDialogButton.No,
+                yesButton
+            );
+        }
 
         private static List<Option> GenerateOptionsFromDirEntry(string path, Action<string>? onFile, string[] filters)
         {
@@ -52,7 +75,15 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                     XmbShell.SwitchTo(new FileBrowserScreen(AssetLoader.Icons.Items.Folder, info.FullName, onFile, filters));
                 }, icon: AssetLoader.Icons.Items.Folder, onMenu: () =>
                 {
-                    XmbDialogManager.Open($"Directory Name: {info.Name}\nLast Modified: {info.LastWriteTime:dd/MM/yy HH:mm:ss}");
+                    var deleteButton = new XmbDialogButton("Delete", () => DeleteEntry(info));
+
+                    XmbDialogManager.Open
+                    (
+                        $"Directory Name: {info.Name}\n" +
+                        $"Last Modified: {info.LastWriteTime:dd/MM/yy HH:mm:ss}",
+                        XmbDialogButton.Ok,
+                        deleteButton
+                    );
                 });
 
                 options.Add(opt);
@@ -69,7 +100,16 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
                         XmbDialogManager.Open($"No handler found for {info.Name}");
                 }, icon: AssetLoader.Icons.Items.File, onMenu: () =>
                 {
-                    XmbDialogManager.Open($"File Name: {info.Name}\nSize: {info.Length} bytes\nLast Modified: {info.LastWriteTime:dd/MM/yy HH:mm:ss}");
+                    var deleteButton = new XmbDialogButton("Delete", () => DeleteEntry(info));
+
+                    XmbDialogManager.Open
+                    (
+                        $"File Name: {info.Name}\n" +
+                        $"Size: {info.Length} bytes\n" +
+                        $"Last Modified: {info.LastWriteTime:dd/MM/yy HH:mm:ss}",
+                        XmbDialogButton.Ok,
+                        deleteButton
+                    );
                 });
 
                 options.Add(opt);
