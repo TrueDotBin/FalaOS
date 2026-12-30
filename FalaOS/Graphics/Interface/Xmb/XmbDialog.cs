@@ -1,6 +1,5 @@
 ﻿using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
-using FalaOS.Extensions;
 using FalaOS.Input;
 using FalaOS.Utils;
 using System;
@@ -98,7 +97,7 @@ namespace FalaOS.Graphics.Interface.Xmb
             var screenW = CanvasManager.Canvas!.Width;
             var screenH = CanvasManager.Canvas!.Height;
 
-            CanvasManager.Canvas!.DrawBlendedFilledRectangle(Theme.DialogBackground, 0, 0, screenW, screenH);
+            CanvasManager.Canvas!.DrawFilledRectangle(Theme.DialogBackground, 0, 0, screenW, screenH);
 
             var font = AssetLoader.Fonts.InterRegular;
 

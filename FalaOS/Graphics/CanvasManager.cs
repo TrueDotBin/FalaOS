@@ -1,6 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Graphics.Fonts;
-using FalaOS.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -112,13 +111,13 @@ namespace FalaOS.Graphics
         /// Draws a rectangle (design-space coordinates).
         /// </summary>
         public static void Rect(Color color, int x, int y, int width, int height)
-            => Canvas!.DrawBlendedRectangle(color, X(x), Y(y), S(width), S(height));
+            => Canvas!.DrawRectangle(color, X(x), Y(y), S(width), S(height));
 
         /// <summary>
         /// Draws a rectangle with a solid color fill (design-space coordinates).
         /// </summary>
         public static void FillRect(Color color, int x, int y, int width, int height)
-            => Canvas!.DrawBlendedFilledRectangle(color, X(x), Y(y), S(width), S(height));
+            => Canvas!.DrawFilledRectangle(color, X(x), Y(y), S(width), S(height));
 
         /// <summary>
         /// Draws a string with the provided TrueType font (design-space coordinates).
