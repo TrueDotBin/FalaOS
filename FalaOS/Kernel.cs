@@ -1,8 +1,11 @@
 using Cosmos.Kernel.System.Graphics;
 using FalaOS.Assets;
+using FalaOS.Audio;
 using FalaOS.Config;
 using FalaOS.FileSystem;
 using FalaOS.Graphics;
+using FalaOS.Graphics.Interface;
+using FalaOS.Graphics.Interface.Animation;
 using FalaOS.Graphics.Interface.Xmb;
 using TrueDotBin.CosmosUtils.Logging;
 using Sys = Cosmos.Kernel.System;
@@ -44,12 +47,27 @@ namespace FalaOS
 
             var canvas = Canvas.GetFullScreen();
             CanvasManager.Initialize(canvas);
+
+            AudioPlayer.TryStartPlayback(AssetLoader.Audio.Startup, out var _, true);
         }
 
         protected override void Run()
         {
-            XmbShell.Update();
-            XmbShell.Render();
+            AnimationManager.Update();
+            TweenManager.Update();
+            WallpaperRenderer.Update();
+
+            if (StartupScreen.Finished)
+            {
+                XmbShell.Update();
+                XmbShell.Render();
+            }
+            else
+            {
+                StartupScreen.Update();
+                StartupScreen.Render();
+            }
+
             CanvasManager.Display();
         }
 

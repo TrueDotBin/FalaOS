@@ -238,8 +238,6 @@ namespace FalaOS.Graphics.Interface.Xmb
 
         private static void UpdateXmb(InputAction action)
         {
-            WaveRenderer.Update();
-
             switch (action)
             {
                 case InputAction.Left:
@@ -334,10 +332,6 @@ namespace FalaOS.Graphics.Interface.Xmb
         /// </summary>
         public static void Update()
         {
-            AnimationManager.Update();
-            TweenManager.Update();
-            WallpaperRenderer.Update();
-
             if (!InputRouter.TryPoll(out var action))
             {
                 UpdateXmb(InputAction.None);

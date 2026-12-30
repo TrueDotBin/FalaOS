@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FalaOS.Graphics.Interface.Animation;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 
@@ -23,8 +24,6 @@ namespace FalaOS.Graphics.Interface
 
         private const float TimeScale = 0.05f;
 
-
-        private static readonly Stopwatch _clock = Stopwatch.StartNew();
         private static float _time;
 
         private static int[] _crestBuffer = [];
@@ -34,7 +33,7 @@ namespace FalaOS.Graphics.Interface
         /// </summary>
         public static void Update()
         {
-            _time = (float)_clock.Elapsed.TotalSeconds * TimeScale;
+            _time += AnimationManager.DeltaTime * TimeScale;
         }
 
         /// <summary>
