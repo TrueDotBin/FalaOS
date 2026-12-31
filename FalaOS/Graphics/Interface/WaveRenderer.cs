@@ -1,6 +1,6 @@
-﻿using FalaOS.Graphics.Interface.Animation;
+
+using FalaOS.Graphics.Interface.Animation;
 using System;
-using System.Diagnostics;
 using System.Drawing;
 
 namespace FalaOS.Graphics.Interface
@@ -26,7 +26,9 @@ namespace FalaOS.Graphics.Interface
 
         private static float _time;
 
-        private static int[] _crestBuffer = [];
+        private static float[] _crestBuffer = [];
+        private static int[] _solidStartBuffer = [];
+        private static byte[] _edgeAlphaBuffer = [];
 
         /// <summary>
         /// Advances the wave clock.
@@ -49,33 +51,83 @@ namespace FalaOS.Graphics.Interface
         {
             var canvas = CanvasManager.Canvas;
             var screenW = canvas!.Width;
-            var screenH = canvas!.Height;
+            var screenH = canvas.Height;
 
             if (_crestBuffer.Length != screenW)
-                _crestBuffer = new int[screenW];
+            {
+                _crestBuffer = new float[screenW];
+                _solidStartBuffer = new int[screenW];
+                _edgeAlphaBuffer = new byte[screenW];
+            }
+
+            var minY = screenH;
 
             for (int px = 0; px < screenW; px++)
             {
-                var designX = CanvasManager.DesignX(px);
-                var y = (int)(baseY + amp * MathF.Sin(freq * designX + phase));
+                var designX = px / CanvasManager.ScaleX;
+                var designY = baseY + amp * MathF.Sin(freq * designX + phase);
+                var edgeY = designY * CanvasManager.ScaleY;
 
-                _crestBuffer[px] = CanvasManager.Y(y);
+                _crestBuffer[px] = edgeY;
+
+                if (edgeY < 0f)
+                {
+                    _solidStartBuffer[px] = 0;
+                    _edgeAlphaBuffer[px] = 0;
+                    minY = 0;
+                    continue;
+                }
+
+                if (edgeY >= screenH)
+                {
+                    _solidStartBuffer[px] = screenH;
+                    _edgeAlphaBuffer[px] = 0;
+                    continue;
+                }
+
+                var edgeRow = (int)MathF.Floor(edgeY);
+                var coverage = 1f - (edgeY - edgeRow);
+
+                if (coverage >= 0.9999f)
+                {
+                    _solidStartBuffer[px] = edgeRow;
+                    _edgeAlphaBuffer[px] = 0;
+                }
+                else
+                {
+                    var alpha = (int)MathF.Round(color.A * coverage);
+                    _edgeAlphaBuffer[px] = (byte)Math.Clamp(alpha, 0, 255);
+                    _solidStartBuffer[px] = edgeRow + 1;
+
+                    if (alpha > 0)
+                        minY = Math.Min(minY, edgeRow);
+                }
+
+                minY = Math.Min(minY, _solidStartBuffer[px]);
             }
 
-            var minY = _crestBuffer[0];
-            for (int i = 0; i < _crestBuffer.Length; i++)
+            // Draw partially covered edge pixels.
+            for (int px = 0; px < screenW; px++)
             {
-                if (minY > _crestBuffer[i])
-                    minY = _crestBuffer[i];
+                var alpha = _edgeAlphaBuffer[px];
+
+                if (alpha == 0)
+                    continue;
+
+                var edgeColor = Color.FromArgb(alpha, color.R, color.G, color.B);
+                var edgeRow = (int)MathF.Floor(_crestBuffer[px]);
+
+                canvas.DrawFilledRectangle(edgeColor, px, edgeRow, 1, 1);
             }
 
-            for (int py = minY; py < screenH - 1; py++)
+            // Draw the opaque wave interior using horizontal spans.
+            for (int py = minY; py < screenH; py++)
             {
                 var runStart = -1;
 
-                for (int px = 0; px < screenW - 1; px++)
+                for (int px = 0; px < screenW; px++)
                 {
-                    var filled = py >= _crestBuffer[px];
+                    var filled = py >= _solidStartBuffer[px];
 
                     if (filled && runStart < 0)
                         runStart = px;
