@@ -54,7 +54,7 @@ cosmos run --headless
 
 - **Design space**: all UI coordinates are 480×272 design units via CanvasManager.X/Y/S — **not raw canvas pixels**.
 - Drawing methods take `int`. If you must, cast any non-`int` types (i.e., `float`, `double`, etc.) into an `int`.
-- DrawFilledRectangle ignores alpha due to it using Array.Fill, use DrawBlendedFilledRectangle/DrawPoint for alpha.
+- **Alpha blending**: `DrawFilledRectangle` supports alpha blending in Cosmos.Sdk 3.0.110 and newer. Colors with alpha values below 255 are blended with the existing canvas pixels.
 - The font used in the interface is Inter, the text viewer uses JetBrains Mono.
 - As of writing this, there are three categories:
 
