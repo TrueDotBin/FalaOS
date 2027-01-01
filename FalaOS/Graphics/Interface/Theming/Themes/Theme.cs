@@ -1,50 +1,55 @@
 ﻿using System.Drawing;
 
-namespace FalaOS.Graphics.Interface
+namespace FalaOS.Graphics.Interface.Theming.Themes
 {
     /// <summary>
-    /// FalaOS' color palette.
+    /// Defines a color palette for the interface.
     /// </summary>
-    public static class Theme
+    public abstract class Theme
     {
+        /// <summary>
+        /// The name of this theme.
+        /// </summary>
+        public abstract string Name { get; }
+
         /// <summary>
         /// The screen background behind the wave.
         /// </summary>
-        public static readonly Color Background = Color.FromArgb(13, 35, 69);
+        public abstract Color Background { get; }
 
         /// <summary>
         /// The back layer of the wave.
         /// </summary>
-        public static readonly Color WaveBack = Color.FromArgb(36, 84, 166);
+        public abstract Color WaveBack { get; }
 
         /// <summary>
         /// The dominant body color of the wave gradient.
         /// </summary>
-        public static readonly Color Wave = Color.FromArgb(75, 131, 195);
+        public abstract Color Wave { get; }
 
         /// <summary>
         /// The fill of the currently selected option or category.
         /// </summary>
-        public static readonly Color TextSelected = Color.White;
+        public abstract Color TextSelected { get; }
 
         /// <summary>
         /// The fill of non-selected options or categories.
         /// </summary>
-        public static readonly Color TextDim = Color.FromArgb(170, 190, 215);
+        public abstract Color TextDim { get; }
 
         /// <summary>
         /// The fill of the currently selected category icon.
         /// </summary>
-        public static readonly Color IconSelected = Color.White;
+        public abstract Color IconSelected { get; }
 
         /// <summary>
         /// The background of a dialog.
         /// </summary>
-        public static readonly Color DialogBackground = Color.FromArgb(180, 128, 128, 128);
+        public abstract Color DialogBackground { get; }
 
         /// <summary>
         /// The color of a dialog's button.
         /// </summary>
-        public static readonly Color DialogButton = Color.FromArgb(180, 200, 200, 200);
+        public abstract Color DialogButton { get; }
     }
 }

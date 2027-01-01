@@ -4,6 +4,7 @@ using FalaOS.Assets;
 using FalaOS.Config;
 using FalaOS.FileSystem;
 using FalaOS.Graphics.Interface.Animation;
+using FalaOS.Graphics.Interface.Theming;
 using FalaOS.Graphics.Interface.Xmb.Screens;
 using FalaOS.Input;
 using FalaOS.Power;
@@ -169,7 +170,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                 var size = selected ? IconSize + 10 : IconSize;
 
                 if (category.Icon is null)
-                    CanvasManager.FillRect(selected ? Theme.IconSelected : Color.Black, x, Margin, size, size);
+                    CanvasManager.FillRect(selected ? ThemeManager.IconSelected : Color.Black, x, Margin, size, size);
                 else
                     CanvasManager.Image(category.Icon, x, Margin, size, size);
 
@@ -178,7 +179,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                     var font = AssetLoader.Fonts.InterBold;
                     var textRect = new Rectangle(x, Margin, size, size + LabelMargin + font.GetLineHeight(FontSize));
 
-                    CanvasManager.TextAligned(category.Label, selected ? Theme.TextSelected : Theme.TextDim, textRect, HorizontalAlignment.Center,
+                    CanvasManager.TextAligned(category.Label, selected ? ThemeManager.TextSelected : ThemeManager.TextDim, textRect, HorizontalAlignment.Center,
                         VerticalAlignment.Bottom, font, FontSize);
                 }
             }
@@ -219,7 +220,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                 var alpha = CommonUtils.CalculateAlpha(offset);
 
                 if (item.Icon is null)
-                    CanvasManager.FillRect(selected ? Theme.IconSelected : Color.FromArgb(alpha, Color.Black),
+                    CanvasManager.FillRect(selected ? ThemeManager.IconSelected : Color.FromArgb(alpha, Color.Black),
                         X, y, IconSize, IconSize);
                 else
                     CanvasManager.Image(item.Icon, X, y, IconSize, IconSize, (byte)alpha);
@@ -229,7 +230,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                     var font = AssetLoader.Fonts.InterBold;
                     var textRect = new Rectangle(X + IconSize + LabelMargin, y, IconSize, IconSize);
 
-                    CanvasManager.TextAligned(item.Label, selected ? Theme.TextSelected : Color.FromArgb(alpha, Theme.TextDim),
+                    CanvasManager.TextAligned(item.Label, selected ? ThemeManager.TextSelected : Color.FromArgb(alpha, ThemeManager.TextDim),
                         textRect, HorizontalAlignment.Left,
                         VerticalAlignment.Center, font, FontSize);
                 }
@@ -297,7 +298,7 @@ namespace FalaOS.Graphics.Interface.Xmb
             var now = DateTime.Now;
             var nowFormatted = SystemConfig.Use24HourClock ? now.ToString("dd/MM HH:mm") : now.ToString("dd/MM hh:mm tt");
 
-            CanvasManager.Clear(Theme.Background);
+            CanvasManager.Clear(ThemeManager.Background);
 
             WallpaperRenderer.Render();
 
@@ -358,7 +359,7 @@ namespace FalaOS.Graphics.Interface.Xmb
                 RenderXmb();
             else
             {
-                CanvasManager.Clear(Theme.Background);
+                CanvasManager.Clear(ThemeManager.Background);
                 _currentScreen.Render();
             }
 

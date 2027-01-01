@@ -3,6 +3,7 @@ using Cosmos.Kernel.System.Graphics.Fonts;
 using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
 using FalaOS.Graphics.Interface.Animation;
+using FalaOS.Graphics.Interface.Theming;
 using FalaOS.Graphics.Interface.Widgets;
 using FalaOS.Input;
 using System;
@@ -77,7 +78,7 @@ namespace FalaOS.Graphics.Interface.Xmb.Screens
         private void DrawIcon()
         {
             if (Icon is null)
-                CanvasManager.FillRect(Theme.IconSelected, IconX, IconY, IconSize, IconSize);
+                CanvasManager.FillRect(ThemeManager.IconSelected, IconX, IconY, IconSize, IconSize);
             else
                 CanvasManager.Image(Icon, IconX, IconY, IconSize, IconSize);
         }

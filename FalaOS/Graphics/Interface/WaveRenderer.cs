@@ -1,5 +1,6 @@
 
 using FalaOS.Graphics.Interface.Animation;
+using FalaOS.Graphics.Interface.Theming;
 using System;
 using System.Drawing;
 
@@ -43,8 +44,8 @@ namespace FalaOS.Graphics.Interface
         /// </summary>
         public static void Render()
         {
-            DrawBand(Theme.WaveBack, BackBaseY, BackAmp, BackFreq, _time * BackSpeed);
-            DrawBand(Theme.Wave, FrontBaseY, FrontAmp, FrontFreq, _time * FrontSpeed);
+            DrawBand(ThemeManager.WaveBack, BackBaseY, BackAmp, BackFreq, _time * BackSpeed);
+            DrawBand(ThemeManager.Wave, FrontBaseY, FrontAmp, FrontFreq, _time * FrontSpeed);
         }
 
         private static void DrawBand(Color color, float baseY, float amp, float freq, float phase)

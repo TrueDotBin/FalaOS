@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Input;
 using FalaOS.Assets;
+using FalaOS.Graphics.Interface.Theming;
 using FalaOS.Input;
 using FalaOS.Utils;
 using System;
@@ -97,7 +98,7 @@ namespace FalaOS.Graphics.Interface.Xmb
             var screenW = CanvasManager.Canvas!.Width;
             var screenH = CanvasManager.Canvas!.Height;
 
-            CanvasManager.Canvas!.DrawFilledRectangle(Theme.DialogBackground, 0, 0, screenW, screenH);
+            CanvasManager.Canvas!.DrawFilledRectangle(ThemeManager.DialogBackground, 0, 0, screenW, screenH);
 
             var font = AssetLoader.Fonts.InterRegular;
 
@@ -116,22 +117,22 @@ namespace FalaOS.Graphics.Interface.Xmb
             var topLineY = topY - Padding;
             var bottomLineY = topY + blockH + Padding + (buttonRowH > 0 ? buttonRowH : 0);
 
-            CanvasManager.Line(Theme.TextSelected, LineLeft, topLineY, LineRight, topLineY);
+            CanvasManager.Line(ThemeManager.TextSelected, LineLeft, topLineY, LineRight, topLineY);
 
-            CanvasManager.TextWrappedAligned(Content, Theme.TextSelected,
+            CanvasManager.TextWrappedAligned(Content, ThemeManager.TextSelected,
                 new Rectangle(TextLeft, topY, textWidth, blockH), textWidth, blockH,
                 HorizontalAlignment.Left, VerticalAlignment.Top, font, FontSize);
 
             if (_buttons.Count > 0)
                 DrawButtons(topY + blockH + Padding);
 
-            CanvasManager.Line(Theme.TextSelected, LineLeft, bottomLineY, LineRight, bottomLineY);
+            CanvasManager.Line(ThemeManager.TextSelected, LineLeft, bottomLineY, LineRight, bottomLineY);
 
             var hint = _buttons.Count > 0
                 ? "Escape - Close | Enter - Confirm | Left Arrow - Previous button | Right Arrow - Next button"
                 : "Escape - Close";
 
-            CanvasManager.TextAligned(hint, Theme.TextSelected, CanvasManager.DesignBounds,
+            CanvasManager.TextAligned(hint, ThemeManager.TextSelected, CanvasManager.DesignBounds,
                 HorizontalAlignment.Center, VerticalAlignment.Bottom, AssetLoader.Fonts.InterRegular, 10);
         }
 
@@ -162,12 +163,12 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                 if (selected)
                 {
-                    CanvasManager.FillRect(Theme.DialogButton,
+                    CanvasManager.FillRect(ThemeManager.DialogButton,
                         rect.X, rect.Y, rect.Width, rect.Height);
                 }
 
                 CanvasManager.TextAligned(_buttons[i].Label,
-                    selected ? Theme.TextSelected : Theme.TextDim,
+                    selected ? ThemeManager.TextSelected : ThemeManager.TextDim,
                     rect, HorizontalAlignment.Center, VerticalAlignment.Center,
                     buttonFont, ButtonFontSize);
 

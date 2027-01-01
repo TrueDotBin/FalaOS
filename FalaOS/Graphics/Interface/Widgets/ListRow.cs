@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using FalaOS.Assets;
+using FalaOS.Graphics.Interface.Theming;
 using FalaOS.Graphics.Interface.Widgets.Models;
 using FalaOS.Input;
 using System;
@@ -108,7 +109,7 @@ namespace FalaOS.Graphics.Interface.Widgets
             if (Selected)
             {
                 var lineY = centerY + settings.FontSize / 2 + LineMargin;
-                CanvasManager.Line(Theme.TextSelected, X, lineY, X + Width, lineY);
+                CanvasManager.Line(ThemeManager.TextSelected, X, lineY, X + Width, lineY);
 
                 var arrowY = centerY - ArrowSize / 2;
                 CanvasManager.Image(AssetLoader.Icons.LeftArrow, X - ArrowOffset, arrowY, ArrowSize, ArrowSize);

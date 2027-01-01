@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics.Fonts;
+using FalaOS.Graphics.Interface.Theming;
 using System.Drawing;
 using TrueDotBin.CosmosUtils.Graphics;
 
@@ -22,6 +23,6 @@ namespace FalaOS.Graphics.Interface.Widgets.Models
         /// <summary>
         /// The color of this text.
         /// </summary>
-        public Color Color { get; set; } = Theme.TextSelected;
+        public Color Color { get; set; } = ThemeManager.TextSelected;
     }
 }
