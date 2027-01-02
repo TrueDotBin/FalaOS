@@ -63,6 +63,19 @@ namespace FalaOS.Graphics.Interface.Xmb
 
                             WallpaperRenderer.Mode = newMode;
                             return Enum.GetName(WallpaperRenderer.Mode);
+                        }),
+
+                        new XmbSubmenuScreen.Option("Theme", ThemeManager.Current.Name,
+                            onAdjust: (right) =>
+                        {
+                            var index = ThemeManager.Themes.IndexOf(ThemeManager.Current);
+                            var count = ThemeManager.Themes.Count;
+                            var newIndex = right
+                                ? (index + 1) % count
+                                : (index - 1 + count) % count;
+
+                            ThemeManager.Current = ThemeManager.Themes[newIndex];
+                            return ThemeManager.Current.Name;
                         })
                     ]);
 

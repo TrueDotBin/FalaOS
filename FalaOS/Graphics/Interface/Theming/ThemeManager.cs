@@ -21,7 +21,7 @@ namespace FalaOS.Graphics.Interface.Theming
         /// <summary>
         /// The current theme.
         /// </summary>
-        public static Theme Current { get; set; } = Themes["Blue"];
+        public static Theme Current { get; set; } = new Blue();
 
         /// <summary>
         /// The screen background behind the wave.
