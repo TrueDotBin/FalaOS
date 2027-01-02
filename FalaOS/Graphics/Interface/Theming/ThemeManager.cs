@@ -14,7 +14,8 @@ namespace FalaOS.Graphics.Interface.Theming
         /// </summary>
         public static readonly Dictionary<string, Theme> Themes = new()
         {
-            ["Blue"] = new Blue()
+            ["Blue"] = new Blue(),
+            ["Gray"] = new Gray()
         };
 
         /// <summary>
