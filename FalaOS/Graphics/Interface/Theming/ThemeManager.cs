@@ -12,11 +12,11 @@ namespace FalaOS.Graphics.Interface.Theming
         /// <summary>
         /// The list of themes that FalaOS has registered.
         /// </summary>
-        public static readonly Dictionary<string, Theme> Themes = new()
-        {
-            ["Blue"] = new Blue(),
-            ["Gray"] = new Gray()
-        };
+        public static readonly List<Theme> Themes =
+        [
+            new Blue(),
+            new Gray()
+        ];
 
         /// <summary>
         /// The current theme.

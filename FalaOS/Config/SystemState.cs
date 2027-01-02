@@ -24,7 +24,6 @@ namespace FalaOS.Config
 
         private const string KeyBootCount = "boots";
         private const string KeyDefaultFiles = "createdDefaultFiles";
-        private const string KeyTheme = "theme";
 
         /// <summary>
         /// Loads persisted state, keeping defaults if the file is missing.
@@ -64,20 +63,6 @@ namespace FalaOS.Config
                                 BootCount = n;
 
                             break;
-
-                        case KeyTheme:
-                            if (!int.TryParse(value, out var themeIndex))
-                                return false;
-
-                            // TryGetValue (which would let me use names) is probably case sensitive
-                            // this is a safer alternative
-                            var theme = ThemeManager.Themes.ElementAt(themeIndex).Value;
-
-                            if (theme is null)
-                                return false;
-
-                            ThemeManager.Current = theme;
-                            break;
                     }
                 }
 
@@ -107,13 +92,6 @@ namespace FalaOS.Config
                 sb.AppendLine();
                 sb.AppendLine($"{KeyBootCount}={BootCount}");
                 sb.AppendLine($"{KeyDefaultFiles}={(HasCreatedDefaultFiles ? "true" : "false")}");
-
-                // this probably isnt the best
-                // but im already using indexes for themes so fuck it
-                var themeIndex = ThemeManager.Themes.Values.ToList().IndexOf(ThemeManager.Current);
-                sb.AppendLine($"{KeyTheme}={themeIndex}");
-
-                File.WriteAllText(path, sb.ToString(), Encodings.Utf8NoBom);
 
                 return true;
             }
